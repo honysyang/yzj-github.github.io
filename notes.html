@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <!--
-  研究笔记页 · 专题文档 + secnote 项目索引
+  研究笔记页 · 聚焦 AI Agent 安全：专题文档 + secnote 项目索引
 -->
 <html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>研究笔记 · 一片丹心</title>
-  <meta name="description" content="一片丹心的研究笔记：AI Agent 安全、漏洞研究专题文档，以及 secnote AI 安全笔记索引。">
+  <meta name="description" content="一片丹心的 AI Agent 安全研究笔记：Prompt Injection、Skill 供应链、Agent harness 与漏洞复现专题文档，以及 secnote 项目索引。">
   <meta name="author" content="一片丹心">
   <meta name="theme-color" content="#070b0f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="研究笔记 · 一片丹心">
-  <meta property="og:description" content="AI Agent 攻防、漏洞复现与安全工程 —— 专题文档与 secnote 项目索引。">
+  <meta property="og:description" content="AI Agent 安全研究笔记：Prompt Injection、Skill 供应链、Agent harness 与漏洞复现。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -76,9 +76,9 @@
   <main id="main">
     <!-- ==================== 页头 ==================== -->
     <section class="page-hero container" aria-labelledby="notes-title">
-      <p class="kicker"><span class="pulse" aria-hidden="true"></span> NOTES <span class="kicker-sep">/</span> 研究笔记</p>
+      <p class="kicker"><span class="pulse" aria-hidden="true"></span> AGENT SECURITY NOTES <span class="kicker-sep">/</span> 研究笔记</p>
       <h1 id="notes-title">研究<span class="grad">笔记</span><span class="dot">.</span></h1>
-      <p class="hero-lead">把研究过程写下来：AI Agent 攻防、漏洞复现与安全工程。包括专题文档与 secnote 项目索引，站内长文会陆续更新。</p>
+      <p class="hero-lead">把研究过程写下来：AI Agent 攻防、Prompt Injection、Skill 供应链与 harness 设计。包括专题文档与 secnote 项目索引，站内长文会陆续更新。</p>
     </section>
 
     <!-- ==================== 专题文档 ==================== -->
@@ -97,6 +97,20 @@
             </div>
             <h3>OpenClaw 零点击漏洞</h3>
             <p>间接提示词注入如何触发远程代码执行：漏洞原理、攻击流程、危害分析与防御建议。</p>
+          </div>
+          <span class="text-link">阅读文档
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </a>
+
+        <a class="note-card" data-reveal href="https://github.com/honysyang/dsh2shell" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="note-meta">
+              <span class="tag-live">Agent Harness</span>
+              <span>dsh2shell / README</span>
+            </div>
+            <h3>DeepSeek Harness 未授权 RCE</h3>
+            <p>伪造 Host 头解锁特权 RPC、驱动 Agent bash 工具：完整复现思路与修复建议。</p>
           </div>
           <span class="text-link">阅读文档
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
@@ -147,8 +161,8 @@
               <span class="tag-live">持续更新</span>
               <span>honysyang / secnote</span>
             </div>
-            <h3>secnote · AI 安全笔记</h3>
-            <p>面向安全研究、红队实践和 AI/Agent 应用的中文项目索引，整理相关开源项目、知识库、框架与工具。</p>
+            <h3>secnote · AI Agent 安全笔记</h3>
+            <p>面向 AI Agent 安全、红队实践与 Agent 应用的中文项目索引，整理相关开源项目、知识库、框架与工具。</p>
           </div>
           <span class="text-link">在 GitHub 阅读
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
