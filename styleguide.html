@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<!--
+  设计规范页 · Design System
+  展示配色、字体、组件与交互原则；所有样式与首页模板共用 assets/style.css。
+-->
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>风格指南 · 个人站设计系统</title>
+  <meta name="description" content="个人站设计规范：配色、字体、组件与动效原则。">
+  <meta name="theme-color" content="#070b0f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="返回首页模板">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-text">styleguide</span>
+      </a>
+
+      <nav class="nav" aria-label="规范导航">
+        <a href="#overview">概览</a>
+        <a href="#colors">色彩</a>
+        <a href="#type">字体</a>
+        <a href="#components">组件</a>
+        <a href="#principles">原则</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="index.html" aria-label="返回首页模板">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到浅色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="#overview">概览</a>
+      <a href="#colors">色彩</a>
+      <a href="#type">字体</a>
+      <a href="#components">组件</a>
+      <a href="#principles">原则</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ==================== 概览 ==================== -->
+    <section class="sg-hero container" id="overview" aria-labelledby="overview-title">
+      <p class="kicker"><span class="pulse" aria-hidden="true"></span> Design System <span class="kicker-sep">/</span> v1.0</p>
+      <h1 id="overview-title">个人站<span class="grad">风格指南</span><span class="dot">.</span></h1>
+      <p class="hero-lead">冷静、精准、克制、技术感。用深墨底色、细网格与少量信号色，让内容成为主角；用等宽字体做标签，用克制的微动效提示交互。</p>
+      <ul class="sg-keywords">
+        <li>冷静 <small>Calm</small></li>
+        <li>精准 <small>Precise</small></li>
+        <li>克制 <small>Restrained</small></li>
+        <li>技术感 <small>Technical</small></li>
+      </ul>
+      <p class="sg-note">所有设计变量定义在 <code>assets/style.css</code> 顶部的 <code>:root</code> 与 <code>[data-theme="light"]</code> 中；首页模板见 <a href="index.html" style="color: var(--accent); text-decoration: none;">index.html</a>。</p>
+    </section>
+
+    <!-- ==================== 色彩 ==================== -->
+    <section class="section container" id="colors" aria-labelledby="colors-title">
+      <header class="section-head" data-reveal>
+        <p class="section-label"><span class="section-index">01</span> COLORS</p>
+        <h2 id="colors-title">色彩系统</h2>
+      </header>
+
+      <div class="swatch-grid">
+        <button class="swatch" type="button" data-var="--bg" style="--swatch: var(--bg)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--bg</span><span class="swatch-value" data-hex>#070b0f</span></span>
+        </button>
+        <button class="swatch" type="button" data-var="--surface-solid" style="--swatch: var(--surface-solid)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--surface-solid</span><span class="swatch-value" data-hex>#0d141d</span></span>
+        </button>
+        <button class="swatch" type="button" data-var="--surface-2" style="--swatch: var(--surface-2)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--surface-2</span><span class="swatch-value" data-hex>#121b26</span></span>
+        </button>
+        <button class="swatch" type="button" data-var="--text" style="--swatch: var(--text)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--text</span><span class="swatch-value" data-hex>#e9eff6</span></span>
+        </button>
+        <button class="swatch" type="button" data-var="--muted" style="--swatch: var(--muted)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--muted</span><span class="swatch-value" data-hex>#8493a6</span></span>
+        </button>
+        <button class="swatch" type="button" data-var="--accent" style="--swatch: var(--accent)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--accent</span><span class="swatch-value" data-hex>#2ee6a6</span></span>
+        </button>
+        <button class="swatch" type="button" data-var="--accent-2" style="--swatch: var(--accent-2)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--accent-2</span><span class="swatch-value" data-hex>#5bc8ff</span></span>
+        </button>
+        <button class="swatch" type="button" data-var="--amber" style="--swatch: var(--amber)">
+          <span class="swatch-color" aria-hidden="true"></span>
+          <span class="swatch-info"><span class="swatch-name">--amber</span><span class="swatch-value" data-hex>#ffc857</span></span>
+        </button>
+      </div>
+
+      <p class="sg-note">点击色块可复制当前主题下的色值；切换右上角主题，浅色模式使用独立的一套 token。信号色只用于强调与交互（主按钮、链接、激活态、少量图标），大面积保持中性；琥珀色仅用于徽标与星标等提示信息。</p>
+    </section>
+
+    <!-- ==================== 字体 ==================== -->
+    <section class="section container" id="type" aria-labelledby="type-title">
+      <header class="section-head" data-reveal>
+        <p class="section-label"><span class="section-index">02</span> TYPOGRAPHY</p>
+        <h2 id="type-title">字体与层级</h2>
+      </header>
+
+      <div class="specimen" data-reveal>
+        <div class="specimen-row">
+          <div class="specimen-label"><b>Display</b>clamp(2.9–5.2rem) · 800</div>
+          <div class="specimen-display">把复杂的问题，做得清晰。</div>
+        </div>
+        <div class="specimen-row">
+          <div class="specimen-label"><b>Heading</b>clamp(1.9–2.75rem) · 700</div>
+          <div class="specimen-h2">章节标题 Heading</div>
+        </div>
+        <div class="specimen-row">
+          <div class="specimen-label"><b>Card Title</b>1.16rem · 600</div>
+          <div class="specimen-h3">卡片标题 Card Title</div>
+        </div>
+        <div class="specimen-row">
+          <div class="specimen-label"><b>Body</b>16px · 1.7 行高</div>
+          <div class="specimen-body">正文使用系统无衬线字体栈，中文优先 PingFang SC / Noto Sans SC / 微软雅黑，行高 1.7–1.85，保证长文阅读舒适。强调内容使用字重 600，辅助信息使用弱化色。</div>
+        </div>
+        <div class="specimen-row">
+          <div class="specimen-label"><b>Mono Label</b>11–12px · 0.12em 字距</div>
+          <div class="specimen-mono">// Section Label · 等宽字体用于标签、元信息与终端</div>
+        </div>
+      </div>
+
+      <p class="sg-note">中文不引入外部 Web Font，避免加载阻塞与网络依赖；英文与数字可使用系统等宽字体。标题字重 700–800，正文 400，强调 600。</p>
+    </section>
+
+    <!-- ==================== 组件 ==================== -->
+    <section class="section container" id="components" aria-labelledby="components-title">
+      <header class="section-head" data-reveal>
+        <p class="section-label"><span class="section-index">03</span> COMPONENTS</p>
+        <h2 id="components-title">基础组件</h2>
+      </header>
+
+      <div class="sg-demo-grid">
+        <!-- 按钮 -->
+        <div class="sg-panel" data-reveal>
+          <h3>按钮 Buttons</h3>
+          <p>主操作使用信号色填充，次操作使用描边幽灵按钮；圆角 12px，悬停上浮 2px。</p>
+          <div class="sg-row">
+            <button class="btn btn--primary" type="button">主按钮
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <button class="btn btn--ghost" type="button">次按钮</button>
+          </div>
+          <div class="sg-row">
+            <button class="btn btn--primary btn--sm" type="button">小按钮</button>
+            <button class="btn btn--ghost btn--sm" type="button">小按钮</button>
+            <button class="icon-btn" type="button" aria-label="图标按钮示例">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 标签 -->
+        <div class="sg-panel" data-reveal>
+          <h3>标签与徽标 Tags</h3>
+          <p>等宽小字承载元信息；徽标使用琥珀色，状态标签使用信号色。</p>
+          <div class="sg-row">
+            <span class="project-tags"><span>Tag</span><span>Design</span><span>System</span></span>
+          </div>
+          <div class="sg-row">
+            <span class="card-badge">亮点标签</span>
+            <span class="tag-live">持续更新</span>
+          </div>
+          <div class="sg-row">
+            <span class="lang"><i class="lang-dot"></i>Language</span>
+            <span class="lang"><i class="lang-dot lang-dot--python"></i>Python</span>
+            <span class="lang"><i class="lang-dot lang-dot--html"></i>HTML</span>
+            <span class="lang"><i class="lang-dot lang-dot--poc"></i>PoC</span>
+            <span class="lang"><i class="lang-dot lang-dot--list"></i>Collection</span>
+          </div>
+        </div>
+
+        <!-- 终端 -->
+        <div class="sg-panel" data-reveal>
+          <h3>终端名片 Terminal</h3>
+          <p>Hero 区域的视觉锚点：模拟终端窗口，逐行显现，光标闪烁。</p>
+          <div class="sg-stack">
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="terminal-title">zsh — demo</span>
+                <span class="terminal-badge">online</span>
+              </div>
+              <div class="terminal-body">
+                <div class="term-line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+                <div class="term-line"><span class="cmd">your-name · your role</span></div>
+                <div class="term-line"><span class="prompt">$</span> <span class="cmd">status</span><span class="caret" aria-hidden="true"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 信息卡片 -->
+        <div class="sg-panel" data-reveal>
+          <h3>信息卡片 Card</h3>
+          <p>用于并列信息：细描边、半透明表面、圆角 16px，悬停轻微上浮。</p>
+          <article class="focus-card">
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.4 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>卡片标题</h3>
+            <p>用 1–2 句话说明这个条目具体是什么、解决什么问题。</p>
+          </article>
+        </div>
+
+        <!-- 项目卡片 -->
+        <div class="project-card" data-reveal>
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+            </span>
+            <span class="card-top-right">
+              <span class="card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
+            </span>
+          </div>
+          <h3>项目卡片 Project Card</h3>
+          <p>承载项目亮点：标题、一句话说明、标签与技术栈；悬停时上浮并出现跟随光标的光效。</p>
+          <div class="project-tags">
+            <span>Tag 01</span><span>Tag 02</span><span>Tag 03</span>
+          </div>
+          <div class="card-meta">
+            <span class="lang"><i class="lang-dot"></i>Language</span>
+            <span class="stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg>12</span>
+          </div>
+        </div>
+
+        <!-- 列表 -->
+        <div class="note-list sg-span-2" data-reveal>
+          <div class="note-item">
+            <span class="note-num">01</span>
+            <div>
+              <h4>列表项标题</h4>
+              <p>用一句话描述这一项的内容，保持单行到两行。</p>
+            </div>
+          </div>
+          <div class="note-item">
+            <span class="note-num">02</span>
+            <div>
+              <h4>列表项标题</h4>
+              <p>列表适合展示主题清单、文章目录或时间线。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 图标 -->
+        <div class="sg-panel" data-reveal>
+          <h3>图标 Icons</h3>
+          <p>统一 24 栅格、1.7–1.8 描边、圆角端点；默认弱化色，强调时使用信号色。</p>
+          <div class="sg-row">
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.4 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            </span>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
+            </span>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg>
+            </span>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+            </span>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 原则 ==================== -->
+    <section class="section container" id="principles" aria-labelledby="principles-title">
+      <header class="section-head" data-reveal>
+        <p class="section-label"><span class="section-index">04</span> PRINCIPLES</p>
+        <h2 id="principles-title">动效与可访问性</h2>
+      </header>
+
+      <div class="sg-principles">
+        <div class="sg-principle" data-reveal>
+          <h3>动效克制</h3>
+          <p>微交互 <code>150–300ms</code>，入场 <code>600–700ms</code>，统一使用 ease-out 曲线；只动 <code>transform</code> 与 <code>opacity</code>。</p>
+        </div>
+        <div class="sg-principle" data-reveal>
+          <h3>尊重系统偏好</h3>
+          <p><code>prefers-reduced-motion: reduce</code> 时关闭滚动、浮动与光标动效，内容直接可见。</p>
+        </div>
+        <div class="sg-principle" data-reveal>
+          <h3>对比与焦点</h3>
+          <p>正文对比度不低于 4.5:1；所有可交互元素保留 <code>:focus-visible</code> 焦点环与语义化标签。</p>
+        </div>
+        <div class="sg-principle" data-reveal>
+          <h3>布局节奏</h3>
+          <p>容器最大宽度 <code>1120px</code>，左右留白 24px（移动端 18px）；卡片间距 <code>14–16px</code>，区块间距 <code>84–128px</code>。</p>
+        </div>
+        <div class="sg-principle" data-reveal>
+          <h3>色彩纪律</h3>
+          <p>背景与文字保持中性，信号色只占画面很小比例；琥珀色只做提示，不参与大面积铺色。</p>
+        </div>
+        <div class="sg-principle" data-reveal>
+          <h3>零外部依赖</h3>
+          <p>系统字体、内联 SVG、原生 CSS/JS；不请求 CDN 与第三方字体，GitHub Pages 直接部署。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> 个人站设计系统 · v1.0</p>
+      <div class="footer-meta">
+        <a href="index.html">首页模板</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">查看源码</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
