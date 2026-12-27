@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!--
+  技术栈页 · 5 大方向，分类 + 项目佐证
+-->
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术栈 · 一片丹心</title>
+  <meta name="description" content="一片丹心的技术栈：AI / Agent 工程、AI 安全 / 红队研究、渗透测试 / 代码审计、编程语言、全栈 / 数据 / 基础设施，每一项都有项目佐证。">
+  <meta name="author" content="一片丹心">
+  <meta name="theme-color" content="#070b0f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="技术栈 · 一片丹心">
+  <meta property="og:description" content="5 大方向的技术栈与工具链，每一项都标注了对应的项目佐证。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="一片丹心 · 首页">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-text">一片丹心</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="stack.html" class="is-active" aria-current="page">技术栈</a>
+        <a href="work.html">成果</a>
+        <a href="notes.html">笔记</a>
+        <a href="about.html">关于</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到浅色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="index.html">首页</a>
+      <a href="stack.html" class="is-active" aria-current="page">技术栈</a>
+      <a href="work.html">成果</a>
+      <a href="notes.html">笔记</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ==================== 页头 ==================== -->
+    <section class="page-hero container" aria-labelledby="stack-title">
+      <p class="kicker"><span class="pulse" aria-hidden="true"></span> TECH STACK <span class="kicker-sep">/</span> 技术栈</p>
+      <h1 id="stack-title">我的<span class="grad">技术栈</span><span class="dot">.</span></h1>
+      <p class="hero-lead">按 5 个方向整理的技术栈与工具链。每一项都标注了对应的项目佐证 —— 不是清单堆砌，而是做过的东西。</p>
+    </section>
+
+    <!-- ==================== 技术栈分类 ==================== -->
+    <section class="section container" aria-label="技术栈分类">
+      <div class="stack-list">
+        <!-- 01 -->
+        <article class="stack-category" data-reveal>
+          <div class="stack-cat-head">
+            <span class="stack-cat-index">01</span>
+            <div>
+              <h2>AI / Agent 工程</h2>
+              <p>把大模型接进真实工具与流程：Agent 编排、MCP / Skills、RAG 与模型兼容层。</p>
+            </div>
+          </div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <h3>Agent 编排与多智能体</h3>
+              <p>多智能体协作、任务路由、委派链与工作流编排，让 Agent 分工完成任务。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#ai-bridge">ai-bridge</a><a href="work.html#artex">ARTEX</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>自主 Agent 设计</h3>
+              <p>状态机管流程、黑板管证据、裁判管真伪、Guard 管动作。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#secpt">secpt</a><a href="work.html#artex">ARTEX</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>MCP / Skills 生态</h3>
+              <p>MCP 会话通道、Skill 自动通道与 Skill 安全审计。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#ai-bridge">ai-bridge</a><a href="work.html#skill-security-scanner">skill-security-scanner</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>Prompt / 上下文工程</h3>
+              <p>提示词与上下文管理，研究间接提示词注入的攻与防。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#0click">0click</a><a href="work.html#secpt">secpt</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>RAG / 向量检索</h3>
+              <p>Embedding / Rerank、Milvus 向量库与法律知识库检索。</p>
+              <div class="stack-proof"><span>佐证</span><a href="https://github.com/honysyang/contract-review" target="_blank" rel="noopener noreferrer">contract-review</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>模型接入与兼容层</h3>
+              <p>OpenAI 兼容 API、协议转换、多模型与多上游接入。</p>
+              <div class="stack-proof"><span>佐证</span><a href="https://github.com/honysyang/workbuddy_gateway" target="_blank" rel="noopener noreferrer">workbuddy_gateway</a><a href="work.html#skill-security-scanner">skill-security-scanner</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="stack-category" data-reveal>
+          <div class="stack-cat-head">
+            <span class="stack-cat-index">02</span>
+            <div>
+              <h2>AI 安全 / 红队研究</h2>
+              <p>从 Agent 攻击面到真实漏洞：发现风险、验证利用，再把防御做成工具。</p>
+            </div>
+          </div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <h3>AI Agent 安全</h3>
+              <p>Prompt Injection、工具调用滥用与零点击 RCE 研究。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#0click">0click</a><a href="work.html#artex">ARTEX</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>Skill 供应链安全</h3>
+              <p>18 种风险检测、恶意 Skill 情报与 IOC 匹配。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#skill-security-scanner">skill-security-scanner</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>漏洞研究与 PoC</h3>
+              <p>未授权 RCE、Host 头伪造与特权 RPC 利用。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#dsh2shell">dsh2shell</a><a href="work.html#0click">0click</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>安全扫描与评估</h3>
+              <p>静态规则 + LLM 语义分析 + CVSS 3.1 评分。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#skill-security-scanner">skill-security-scanner</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>资产测绘与威胁情报</h3>
+              <p>FOFA 测绘、被动探测与 IOC 规则。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#dsh2shell">dsh2shell</a><a href="work.html#skill-security-scanner">skill-security-scanner</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="stack-category" data-reveal>
+          <div class="stack-cat-head">
+            <span class="stack-cat-index">03</span>
+            <div>
+              <h2>渗透测试 / 代码审计</h2>
+              <p>把安全能力做成可复用的工具：自主渗透、代码审计与依赖分析。</p>
+            </div>
+          </div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <h3>自主渗透测试</h3>
+              <p>侦察 → 漏洞验证 → 报告闭环，支持资产覆盖图与人在环路审批。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a><a href="work.html#secpt">secpt</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>代码审计</h3>
+              <p>C 语言静态规则 + AI 语义分析 + 函数调用图可视化。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#aicode-scan">AICodeScan</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>依赖包漏洞审计</h3>
+              <p>OSV 多源漏洞查询、AI 包识别与风险评分。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#ai-package-auditor">ai-package-auditor</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>代理池与资产收集</h3>
+              <p>代理收集、验证、去重与 CLI / 智能体调用。</p>
+              <div class="stack-proof"><span>佐证</span><a href="https://github.com/honysyang/proxy_pool" target="_blank" rel="noopener noreferrer">proxy_pool</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>源码保护与逆向</h3>
+              <p>Cython / PyInstaller 打包 .so / .pyd / .exe。</p>
+              <div class="stack-proof"><span>佐证</span><a href="https://github.com/honysyang/pysectool" target="_blank" rel="noopener noreferrer">pysectool</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="stack-category" data-reveal>
+          <div class="stack-cat-head">
+            <span class="stack-cat-index">04</span>
+            <div>
+              <h2>编程语言</h2>
+              <p>以 Python 为主力，覆盖 Go 后端、TypeScript / JavaScript 前端与脚本。</p>
+            </div>
+          </div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <h3>Python</h3>
+              <p>主力语言，12 个自研仓库；CLI、API 与 Agent harness。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#secpt">secpt</a><a href="work.html#skill-security-scanner">skill-security-scanner</a><a href="work.html#dsh2shell">dsh2shell</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>Go</h3>
+              <p>ARTEX 后端，单二进制编译与 Docker 部署。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>TypeScript</h3>
+              <p>Next.js / React 19 前端与 Agent 原型。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a><a href="https://github.com/honysyang/ontology-builder" target="_blank" rel="noopener noreferrer">ontology-builder</a><a href="https://github.com/honysyang/dsh-superagent-prototype" target="_blank" rel="noopener noreferrer">dsh-superagent-prototype</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>JavaScript</h3>
+              <p>Node.js / Express、原生 ESM 与 Socket.IO。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#ai-bridge">ai-bridge</a><a href="https://github.com/honysyang/contract-review" target="_blank" rel="noopener noreferrer">contract-review</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>SQL</h3>
+              <p>PostgreSQL / PLpgSQL 数据建模。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>Shell / HTML / CSS</h3>
+              <p>部署脚本、静态页面与设计系统。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a><a href="https://github.com/honysyang/ontology-builder" target="_blank" rel="noopener noreferrer">ontology-builder</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="stack-category" data-reveal>
+          <div class="stack-cat-head">
+            <span class="stack-cat-index">05</span>
+            <div>
+              <h2>全栈 / 数据 / 基础设施</h2>
+              <p>从界面到部署：前端框架、实时通信、数据存储与工程化。</p>
+            </div>
+          </div>
+          <div class="stack-items">
+            <div class="stack-item">
+              <h3>前端框架</h3>
+              <p>React 19、Next.js、Vue 3、Vite、Tailwind CSS、Zustand。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a><a href="https://github.com/honysyang/ontology-builder" target="_blank" rel="noopener noreferrer">ontology-builder</a><a href="https://github.com/honysyang/contract-review" target="_blank" rel="noopener noreferrer">contract-review</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>可视化</h3>
+              <p>React Flow 力导向资产图、Dagre 自动布局。</p>
+              <div class="stack-proof"><span>佐证</span><a href="https://github.com/honysyang/ontology-builder" target="_blank" rel="noopener noreferrer">ontology-builder</a><a href="work.html#artex">ARTEX</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>后端与实时通信</h3>
+              <p>Node.js / Express、Socket.IO、SSE 与 REST API。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#ai-bridge">ai-bridge</a><a href="https://github.com/honysyang/contract-review" target="_blank" rel="noopener noreferrer">contract-review</a><a href="work.html#skill-security-scanner">skill-security-scanner</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>数据与存储</h3>
+              <p>PostgreSQL、Milvus 与 JSONL 事件流。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a><a href="https://github.com/honysyang/contract-review" target="_blank" rel="noopener noreferrer">contract-review</a><a href="work.html#ai-bridge">ai-bridge</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>部署与工程化</h3>
+              <p>Docker / Docker Compose、Linux、Git 与 Vercel。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#artex">ARTEX</a><a href="work.html#skill-security-scanner">skill-security-scanner</a><a href="work.html#ai-bridge">ai-bridge</a></div>
+            </div>
+            <div class="stack-item">
+              <h3>协议与集成</h3>
+              <p>MCP、OpenAI 兼容 API、OnlyOffice、企查查 / 天眼查。</p>
+              <div class="stack-proof"><span>佐证</span><a href="work.html#ai-bridge">ai-bridge</a><a href="https://github.com/honysyang/workbuddy_gateway" target="_blank" rel="noopener noreferrer">workbuddy_gateway</a><a href="https://github.com/honysyang/contract-review" target="_blank" rel="noopener noreferrer">contract-review</a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="stack-foot" data-reveal>
+        <p>想知道这些技术做成了什么？</p>
+        <a class="btn btn--ghost btn--sm" href="work.html">查看代表成果
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> 一片丹心 · 曾用名：奋进的小杨 · 基于 GitHub Pages 构建</p>
+      <div class="footer-meta">
+        <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="styleguide.html">设计规范</a>
+        <a href="https://github.com/honysyang/yzj-github.github.io" target="_blank" rel="noopener noreferrer">查看源码</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

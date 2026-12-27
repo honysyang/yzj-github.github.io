@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  关于我页
+-->
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 · 一片丹心</title>
+  <meta name="description" content="关于一片丹心（曾用名：奋进的小杨，GitHub @honysyang）：AI 安全研究员，专注 AI Agent 安全、自动化渗透测试与代码审计。">
+  <meta name="author" content="一片丹心">
+  <meta name="theme-color" content="#070b0f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="关于我 · 一片丹心">
+  <meta property="og:description" content="一片丹心（曾用名：奋进的小杨），AI 安全研究员，专注 AI Agent 安全、自动化渗透测试与代码审计。">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/50589043?v=4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="一片丹心 · 首页">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-text">一片丹心</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="stack.html">技术栈</a>
+        <a href="work.html">成果</a>
+        <a href="notes.html">笔记</a>
+        <a href="about.html" class="is-active" aria-current="page">关于</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到浅色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="index.html">首页</a>
+      <a href="stack.html">技术栈</a>
+      <a href="work.html">成果</a>
+      <a href="notes.html">笔记</a>
+      <a href="about.html" class="is-active" aria-current="page">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ==================== 页头 ==================== -->
+    <section class="page-hero container" aria-labelledby="about-title">
+      <p class="kicker"><span class="pulse" aria-hidden="true"></span> ABOUT <span class="kicker-sep">/</span> 关于我</p>
+      <h1 id="about-title">一片<span class="grad">丹心</span><span class="dot">.</span></h1>
+      <p class="hero-lead">曾用名：奋进的小杨。AI 安全研究员，专注 AI Agent 安全、自动化渗透测试与代码审计。</p>
+    </section>
+
+    <!-- ==================== 关于 ==================== -->
+    <section class="section container" aria-labelledby="bio-title">
+      <header class="section-head" data-reveal>
+        <p class="section-label"><span class="section-index">01</span> BIO</p>
+        <h2 id="bio-title">关于我</h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="about-lead">你好，我是<mark>一片丹心</mark>（曾用名：奋进的小杨，GitHub @honysyang），一名 AI 安全研究员。</p>
+          <p>我的工作围绕一个问题展开：当 AI Agent 真正接入工具、文件系统和网络之后，会暴露出哪些新的攻击面，又该如何守住它们。我研究 AI Agent 安全与 Skill 供应链风险，探索多智能体协同的自主渗透测试，也把 AI 引入代码审计和依赖包漏洞分析。</p>
+          <p>我喜欢把研究落到能用的工具上：ARTEX 是百度「agent+」攻防挑战赛的冠军项目；skill-security-scanner 用于检测 Agent Skill 中的提示注入、权限越界与数据外泄风险；dsh2shell、0click 是对真实系统漏洞的复现与 PoC；AICodeScan、ai-package-auditor 则把 AI 带进代码与依赖审计。</p>
+          <p>70 多个公开仓库都在 GitHub 上，平时也会整理 AI 安全笔记。欢迎交流 AI 安全、漏洞研究与开源协作。</p>
+          <blockquote class="about-quote">
+            「一片丹心」取意「留取丹心照汗青」—— 对安全这件事，始终保持一片赤诚。
+            <span>// 曾用名：奋进的小杨 · GitHub @honysyang</span>
+          </blockquote>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card" data-reveal>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.4 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>AI Agent 安全</h3>
+            <p>研究 Prompt Injection、工具调用滥用与 Skill 供应链风险，构建检测与防护工具。</p>
+          </article>
+          <article class="focus-card" data-reveal>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            </span>
+            <h3>自动化渗透</h3>
+            <p>探索多智能体协同的自主渗透测试，覆盖侦察、验证到报告的完整流程。</p>
+          </article>
+          <article class="focus-card" data-reveal>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
+            </span>
+            <h3>代码审计</h3>
+            <p>把 AI 引入 C/C++ 代码审计与依赖包漏洞分析，提升漏洞发现的效率与覆盖率。</p>
+          </article>
+          <article class="focus-card" data-reveal>
+            <span class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg>
+            </span>
+            <h3>安全工程</h3>
+            <p>把研究成果沉淀为开源工具与可复现的 PoC，让想法真正落地。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 联系 ==================== -->
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card" data-reveal>
+        <p class="section-label"><span class="section-index">02</span> CONTACT</p>
+        <h2 id="contact-title">有想法？<br><span class="grad">一起聊聊。</span></h2>
+        <p class="contact-lead">无论是 AI 安全研究、漏洞报告，还是开源协作，都欢迎来 GitHub 找我。</p>
+        <div class="contact-actions">
+          <a class="btn btn--primary" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            @honysyang
+          </a>
+          <button class="btn btn--ghost" type="button" data-copy="honysyang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            复制 GitHub ID
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> 一片丹心 · 曾用名：奋进的小杨 · 基于 GitHub Pages 构建</p>
+      <div class="footer-meta">
+        <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="styleguide.html">设计规范</a>
+        <a href="https://github.com/honysyang/yzj-github.github.io" target="_blank" rel="noopener noreferrer">查看源码</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
