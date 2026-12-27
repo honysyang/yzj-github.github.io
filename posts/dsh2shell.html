@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+  文章 · dsh2shell：伪造 Host 头如何拿下 DeepSeek Harness
+-->
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dsh2shell：伪造 Host 头如何拿下 DeepSeek Harness · 30岁之约</title>
+  <meta name="description" content="dsh2shell：针对 DeepSeek Harness Web 实例的未授权 RCE 漏洞 PoC，伪造 Host 头解锁特权 RPC，驱动 Agent bash 工具。">
+  <meta name="author" content="一片丹心">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="dsh2shell：伪造 Host 头如何拿下 DeepSeek Harness · 30岁之约">
+  <meta property="og:description" content="一个 Host 头的信任边界问题，如何让 Agent 的 bash 工具变成执行入口。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="30岁之约 · 首页">
+        <span class="brand-seal" aria-hidden="true">约</span>
+        <span class="brand-title">30岁之约</span>
+        <span class="brand-sub">一片丹心的博客</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+        <a href="../stack.html">技术栈</a>
+        <a href="../work.html">成果</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到夜读模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="../index.html">首页</a>
+      <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+      <a href="../stack.html">技术栈</a>
+      <a href="../work.html">成果</a>
+      <a href="../about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="../index.html">首页</a><span>/</span><a href="../articles.html">文章</a><span>/</span><span>漏洞研究</span>
+          </nav>
+          <div class="article-meta">
+            <span class="tag tag--accent">漏洞研究</span>
+            <time datetime="2026-12-05">2026.12.05</time>
+            <span>阅读 6 分钟</span>
+          </div>
+          <h1 class="article-title">dsh2shell：伪造 Host 头如何拿下 DeepSeek Harness</h1>
+          <p class="article-dek">一个 Host 头的信任边界问题，如何解锁特权 RPC，并让 Agent 的 bash 工具变成执行入口。记录 dsh2shell 的原理与复现思路。</p>
+          <div class="article-byline">
+            <span class="seal seal--sm" aria-hidden="true">丹心</span>
+            <strong>一片丹心</strong>
+            <span>AI Agent 安全研究员</span>
+            <span>·</span>
+            <span>2026.12.05</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="toc" aria-label="目录">
+          <p class="toc-title">目录</p>
+          <nav>
+            <a href="#background">背景</a>
+            <a href="#principle">漏洞原理</a>
+            <a href="#usage">工具能力</a>
+            <a href="#lessons">安全启示</a>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <div class="prose">
+            <p>dsh2shell 是一个针对暴露在公网的 DeepSeek Harness（dsh）Web 实例的未授权 RCE 漏洞 PoC。它的利用链很短，但每一步都指向同一个问题：<strong>Agent 的权限边界在哪里</strong>。</p>
+
+            <h2 id="background">背景</h2>
+            <p>DeepSeek Harness 是一个 Agent 运行环境，Web 实例可能直接暴露在公网。dsh2shell 仅依赖 Python 3.8+ 标准库，目标是验证这些实例在未授权情况下是否可被接管。</p>
+
+            <h2 id="principle">漏洞原理</h2>
+            <p>核心原理可以概括为三步：</p>
+            <ol>
+              <li><strong>伪造 Host 头：</strong> 通过伪造 <code>Host</code> 头，解锁 dsh 的特权 RPC 方法。</li>
+              <li><strong>注册临时模型提供商：</strong> 利用特权 RPC 注册一个临时 LLM provider，指向 PoC 内置的假模型服务器。</li>
+              <li><strong>驱动 bash 工具：</strong> 用确定性的工具调用驱动 Agent 的 bash 工具 —— 全程不需要真实模型，也不需要有效的 API Key。</li>
+            </ol>
+
+            <h2 id="usage">工具能力</h2>
+            <p>PoC 把验证过程做成了一个可复现的 CLI：</p>
+            <ul>
+              <li><strong>命令执行：</strong> <code>--cmd</code> 非交互执行命令，<code>--shell</code> 打开交互式 PTY。</li>
+              <li><strong>凭据搜寻：</strong> <code>--loot-keys</code> 扫描环境变量、dotfiles 与 dsh 目录，提取已知密钥模式。</li>
+              <li><strong>资产测绘：</strong> <code>--fofa</code> 做 FOFA 测绘与被动探测。</li>
+              <li><strong>只读探测：</strong> <code>--dry-run</code> 只检查可达性、默认模型、权限预设与 provider 路由，不做修改。</li>
+              <li><strong>残留修复：</strong> <code>--repair</code> 清理中断运行留下的 provider 路由、临时凭据与默认模型指向。</li>
+            </ul>
+
+            <h2 id="lessons">安全启示</h2>
+            <ul>
+              <li><strong>不要信任 Host 头。</strong> 任何基于 Host 头的特权判断，都应该有独立的认证与网络边界。</li>
+              <li><strong>特权 RPC 必须鉴权。</strong> 能注册 provider、能驱动工具调用的接口，不能因为来源看起来「本地」就放行。</li>
+              <li><strong>Agent 工具需要最小权限。</strong> bash 工具的能力越强，越需要审批、沙箱与审计。</li>
+              <li><strong>验证后清理现场。</strong> 安全测试要避免留下临时配置与残留凭据。</li>
+            </ul>
+            <hr>
+            <p>项目地址：<a href="https://github.com/honysyang/dsh2shell" target="_blank" rel="noopener noreferrer">honysyang/dsh2shell</a>。</p>
+          </div>
+
+          <div class="article-foot">
+            <div class="article-tags">
+              <span class="tag">RCE</span>
+              <span class="tag">PoC</span>
+              <span class="tag">dsh</span>
+              <span class="tag">FOFA</span>
+            </div>
+            <div class="article-actions">
+              <button class="icon-btn" type="button" data-copy="https://honysyang.github.io/yzj-github.github.io/posts/dsh2shell.html" aria-label="复制本文链接">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              </button>
+              <a class="icon-btn" href="https://github.com/honysyang/dsh2shell" target="_blank" rel="noopener noreferrer" aria-label="查看项目仓库">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <nav class="post-nav" aria-label="上一篇与下一篇">
+            <a class="post-nav-item" href="skill-security-scanner.html">
+              <span class="post-nav-label">← 上一篇</span>
+              <span class="post-nav-title">AI Agent Skill 安全扫描：18 种风险如何被检测</span>
+            </a>
+            <a class="post-nav-item post-nav-item--next" href="secpt-harness.html">
+              <span class="post-nav-label">下一篇 →</span>
+              <span class="post-nav-title">渗透测试智能体 harness 设计：让骨架管住 LLM</span>
+            </a>
+          </nav>
+          <a class="article-back" href="../articles.html">← 返回全部文章</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="seal" aria-hidden="true">约</span> 30岁之约</div>
+          <p class="footer-tagline">写给自己，也写给时间。<br>一片丹心 · 曾用名：奋进的小杨</p>
+        </div>
+        <div class="footer-col">
+          <h4>页面</h4>
+          <a href="../index.html">首页</a>
+          <a href="../articles.html">文章</a>
+          <a href="../stack.html">技术栈</a>
+          <a href="../work.html">成果</a>
+          <a href="../about.html">关于</a>
+        </div>
+        <div class="footer-col">
+          <h4>专栏</h4>
+          <a href="../articles.html?cat=pact">30岁之约</a>
+          <a href="../articles.html?cat=vuln">漏洞研究</a>
+          <a href="../articles.html?cat=agent">Agent 安全</a>
+          <a href="../articles.html?cat=harness">Agent Harness</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub @honysyang</a>
+          <button class="link-btn" type="button" data-copy="honysyang">复制 GitHub ID</button>
+          <a href="../styleguide.html">设计规范</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 一片丹心 · 30岁之约</span>
+        <span>写给自己，也写给时间 · Built with GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/main.js" defer></script>
+</body>
+</html>

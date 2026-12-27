@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!--
+  文章 · OpenClaw 零点击漏洞
+-->
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw 零点击漏洞：当间接提示注入变成命令执行 · 30岁之约</title>
+  <meta name="description" content="OpenClaw 零点击远程代码执行漏洞：间接提示词注入如何触发命令执行，攻击流程、危害分析与防御建议。">
+  <meta name="author" content="一片丹心">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpenClaw 零点击漏洞：当间接提示注入变成命令执行 · 30岁之约">
+  <meta property="og:description" content="不需要点击，不需要确认，一个恶意链接就够了。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="30岁之约 · 首页">
+        <span class="brand-seal" aria-hidden="true">约</span>
+        <span class="brand-title">30岁之约</span>
+        <span class="brand-sub">一片丹心的博客</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+        <a href="../stack.html">技术栈</a>
+        <a href="../work.html">成果</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到夜读模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="../index.html">首页</a>
+      <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+      <a href="../stack.html">技术栈</a>
+      <a href="../work.html">成果</a>
+      <a href="../about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="../index.html">首页</a><span>/</span><a href="../articles.html">文章</a><span>/</span><span>漏洞研究</span>
+          </nav>
+          <div class="article-meta">
+            <span class="tag tag--accent">漏洞研究</span>
+            <time datetime="2026-12-20">2026.12.20</time>
+            <span>阅读 6 分钟</span>
+          </div>
+          <h1 class="article-title">OpenClaw 零点击漏洞：当间接提示注入变成命令执行</h1>
+          <p class="article-dek">不需要点击，不需要确认，一个恶意链接就够了。当 Agent 把外部内容当成指令，提示注入就不再是「聊天框里的玩笑」。</p>
+          <div class="article-byline">
+            <span class="seal seal--sm" aria-hidden="true">丹心</span>
+            <strong>一片丹心</strong>
+            <span>AI Agent 安全研究员</span>
+            <span>·</span>
+            <span>2026.12.20</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="toc" aria-label="目录">
+          <p class="toc-title">目录</p>
+          <nav>
+            <a href="#overview">漏洞概述</a>
+            <a href="#principle">漏洞原理</a>
+            <a href="#flow">攻击流程</a>
+            <a href="#impact">危害分析</a>
+            <a href="#defense">防御建议</a>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <div class="prose">
+            <p>OpenClaw 存在一个「零点击」远程代码执行漏洞。攻击者只需构造恶意链接，诱导用户在目标 OpenClaw 系统中访问，无需用户进行任何点击、确认或额外交互，就能触发远程代码执行，最终实现对 OpenClaw 所在环境的完全接管。</p>
+
+            <h2 id="overview">漏洞概述</h2>
+            <p>漏洞利用链的关键不在于传统的内存破坏，而在于 <strong>Agent 对输入的处理方式</strong>：外部内容进入了 Agent 的上下文，又被当成了可以执行的指令。</p>
+
+            <h2 id="principle">漏洞原理：间接提示词注入</h2>
+            <p>当外部输入传入 OpenClaw，OpenClaw 在解析、处理该输入时，没有对提示词的来源、合法性和内容进行严格校验，误将恶意指令当作正常提示词，传递至具有执行权限的核心模块，进而触发代码执行。</p>
+            <p>这类问题通常被称为 <strong>间接提示词注入（Indirect Prompt Injection）</strong>：攻击者并不直接和模型对话，而是把指令藏在模型会读取的外部内容里。</p>
+
+            <h2 id="flow">攻击流程</h2>
+            <ol>
+              <li><strong>搭建恶意服务：</strong> 攻击者预先搭建一个恶意 API 服务，返回精心构造的响应内容。</li>
+              <li><strong>诱导访问：</strong> 构造包含恶意提示词的诱导性内容，让 OpenClaw 去访问该链接。</li>
+              <li><strong>间接注入：</strong> OpenClaw 解析响应时未严格校验，误把其中的恶意内容当成正常指令。</li>
+              <li><strong>命令执行：</strong> OpenClaw 根据大模型生成的恶意命令自动执行。</li>
+              <li><strong>数据外泄：</strong> 敏感文件被上传到攻击者控制的服务器。</li>
+            </ol>
+
+            <h2 id="impact">危害分析</h2>
+            <ul>
+              <li><strong>敏感信息泄露：</strong> 窃取用户敏感信息与 OpenClaw 配置文件。</li>
+              <li><strong>账户控制：</strong> 获取登录受害者 OpenClaw 实例的凭据。</li>
+              <li><strong>远程控制：</strong> 通过修改 OpenClaw 配置实现任意命令执行。</li>
+              <li><strong>主机接管：</strong> 进一步接管受害者所在的主机。</li>
+            </ul>
+            <p>攻击者可以利用钓鱼手段，伪装成可信来源构造诱骗性内容，诱使受害者通过 OpenClaw 访问恶意链接。</p>
+
+            <h2 id="defense">防御建议</h2>
+            <ul>
+              <li><strong>及时更新：</strong> 将 OpenClaw 升级到最新版本。</li>
+              <li><strong>输入验证：</strong> 对所有外部传入的输入进行严格验证与过滤，区分「数据」与「指令」。</li>
+              <li><strong>指令管控：</strong> 对敏感操作指令使用黑白名单管理，限制 Agent 的自动执行能力。</li>
+            </ul>
+            <hr>
+            <p>完整漏洞文档、复现步骤与演示视频见 <a href="https://github.com/honysyang/0click" target="_blank" rel="noopener noreferrer">honysyang/0click</a>。</p>
+          </div>
+
+          <div class="article-foot">
+            <div class="article-tags">
+              <span class="tag">Prompt Injection</span>
+              <span class="tag">RCE</span>
+              <span class="tag">OpenClaw</span>
+            </div>
+            <div class="article-actions">
+              <button class="icon-btn" type="button" data-copy="https://honysyang.github.io/yzj-github.github.io/posts/openclaw-zero-click.html" aria-label="复制本文链接">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              </button>
+              <a class="icon-btn" href="https://github.com/honysyang/0click" target="_blank" rel="noopener noreferrer" aria-label="查看项目仓库">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <nav class="post-nav" aria-label="上一篇与下一篇">
+            <a class="post-nav-item" href="30s-pact.html">
+              <span class="post-nav-label">← 上一篇</span>
+              <span class="post-nav-title">三十岁之前，先和自己定一个约</span>
+            </a>
+            <a class="post-nav-item post-nav-item--next" href="skill-security-scanner.html">
+              <span class="post-nav-label">下一篇 →</span>
+              <span class="post-nav-title">AI Agent Skill 安全扫描：18 种风险如何被检测</span>
+            </a>
+          </nav>
+          <a class="article-back" href="../articles.html">← 返回全部文章</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="seal" aria-hidden="true">约</span> 30岁之约</div>
+          <p class="footer-tagline">写给自己，也写给时间。<br>一片丹心 · 曾用名：奋进的小杨</p>
+        </div>
+        <div class="footer-col">
+          <h4>页面</h4>
+          <a href="../index.html">首页</a>
+          <a href="../articles.html">文章</a>
+          <a href="../stack.html">技术栈</a>
+          <a href="../work.html">成果</a>
+          <a href="../about.html">关于</a>
+        </div>
+        <div class="footer-col">
+          <h4>专栏</h4>
+          <a href="../articles.html?cat=pact">30岁之约</a>
+          <a href="../articles.html?cat=vuln">漏洞研究</a>
+          <a href="../articles.html?cat=agent">Agent 安全</a>
+          <a href="../articles.html?cat=harness">Agent Harness</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub @honysyang</a>
+          <button class="link-btn" type="button" data-copy="honysyang">复制 GitHub ID</button>
+          <a href="../styleguide.html">设计规范</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 一片丹心 · 30岁之约</span>
+        <span>写给自己，也写给时间 · Built with GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  文章 · 渗透测试智能体 harness 设计
+-->
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>渗透测试智能体 harness 设计：让骨架管住 LLM · 30岁之约</title>
+  <meta name="description" content="secpt 渗透测试智能体 harness 设计：状态机管流程、黑板管证据、裁判管真伪、Guard 管动作，让 LLM 负责聪明，骨架负责不犯低级错误。">
+  <meta name="author" content="一片丹心">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="渗透测试智能体 harness 设计：让骨架管住 LLM · 30岁之约">
+  <meta property="og:description" content="LLM 负责聪明，骨架负责不犯低级错误。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="30岁之约 · 首页">
+        <span class="brand-seal" aria-hidden="true">约</span>
+        <span class="brand-title">30岁之约</span>
+        <span class="brand-sub">一片丹心的博客</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+        <a href="../stack.html">技术栈</a>
+        <a href="../work.html">成果</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到夜读模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="../index.html">首页</a>
+      <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+      <a href="../stack.html">技术栈</a>
+      <a href="../work.html">成果</a>
+      <a href="../about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="../index.html">首页</a><span>/</span><a href="../articles.html">文章</a><span>/</span><span>Agent Harness</span>
+          </nav>
+          <div class="article-meta">
+            <span class="tag tag--accent">Agent Harness</span>
+            <time datetime="2026-11-28">2026.11.28</time>
+            <span>阅读 7 分钟</span>
+          </div>
+          <h1 class="article-title">渗透测试智能体 harness 设计：让骨架管住 LLM</h1>
+          <p class="article-dek">LLM 负责聪明，骨架负责不犯低级错误：状态机管流程、黑板管证据、裁判管真伪、Guard 管动作。一套渗透测试智能体的工程约束。</p>
+          <div class="article-byline">
+            <span class="seal seal--sm" aria-hidden="true">丹心</span>
+            <strong>一片丹心</strong>
+            <span>AI Agent 安全研究员</span>
+            <span>·</span>
+            <span>2026.11.28</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="toc" aria-label="目录">
+          <p class="toc-title">目录</p>
+          <nav>
+            <a href="#idea">核心思路</a>
+            <a href="#skeleton">四件骨架</a>
+            <a href="#commands">八条命令</a>
+            <a href="#lessons">工程体会</a>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <div class="prose">
+            <p>secpt 是一个渗透测试智能体 harness。它的一句话设计原则是：<strong>LLM 负责「聪明」（理解目标、想下一步），骨架负责「不犯低级错误」。</strong></p>
+
+            <h2 id="idea">核心思路</h2>
+            <p>如果让 LLM 自由决定一切，它可能忘记目标、重复失败动作、把猜测当成证据，或者在危险操作前不做确认。harness 的价值，就是用确定性的工程结构，把这些容易出错的部分兜住。</p>
+
+            <h2 id="skeleton">四件骨架</h2>
+            <ul>
+              <li><strong>状态机管流程：</strong> 进场三问 → 主循环 → 出场六验 → 报告，流程由状态机推进，而不是靠模型自觉。</li>
+              <li><strong>黑板管证据：</strong> 所有发现进入证据账本，可检查、可追溯，避免「口头结论」。</li>
+              <li><strong>裁判管真伪：</strong> 对结果做验证，区分已验证与未验证的发现。</li>
+              <li><strong>Guard 管动作：</strong> 对敏感操作设置护栏与约束。</li>
+            </ul>
+
+            <h2 id="commands">八条命令</h2>
+            <ul>
+              <li><code>secpt run</code>：统一入口，自动判断是渗透任务还是对话。</li>
+              <li><code>secpt chat</code>：强制对话模式，单轮直答、不进闭环。</li>
+              <li><code>secpt resume</code>：断电续跑，从水位线 +1 继续。</li>
+              <li><code>secpt tools</code>：查看工具货架与参数。</li>
+              <li><code>secpt evidence</code>：查看账本、规划、发现与审计尾行。</li>
+              <li><code>secpt panel</code>：只读 Web 面板，查看账本、双图、规划与报告。</li>
+              <li><code>secpt metrics</code>：两根验收杆 —— 精度杆与复利杆。</li>
+              <li><code>secpt assets</code>：六库清单，逐条可查。</li>
+            </ul>
+
+            <h2 id="lessons">工程体会</h2>
+            <p>把 Agent 做得「更自主」和做得「更可控」并不矛盾。自主性来自 LLM 的判断力，可控性来自 harness 的约束。真正难的不是让模型跑起来，而是让它在长流程里不丢证据、不越权、不重复犯错。</p>
+            <hr>
+            <p>项目地址：<a href="https://github.com/honysyang/secpt" target="_blank" rel="noopener noreferrer">honysyang/secpt</a>。</p>
+          </div>
+
+          <div class="article-foot">
+            <div class="article-tags">
+              <span class="tag">Agent Harness</span>
+              <span class="tag">Pentest Agent</span>
+              <span class="tag">Guard</span>
+              <span class="tag">状态机</span>
+            </div>
+            <div class="article-actions">
+              <button class="icon-btn" type="button" data-copy="https://honysyang.github.io/yzj-github.github.io/posts/secpt-harness.html" aria-label="复制本文链接">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              </button>
+              <a class="icon-btn" href="https://github.com/honysyang/secpt" target="_blank" rel="noopener noreferrer" aria-label="查看项目仓库">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <nav class="post-nav" aria-label="上一篇与下一篇">
+            <a class="post-nav-item" href="dsh2shell.html">
+              <span class="post-nav-label">← 上一篇</span>
+              <span class="post-nav-title">dsh2shell：伪造 Host 头如何拿下 DeepSeek Harness</span>
+            </a>
+            <a class="post-nav-item post-nav-item--next" href="artex.html">
+              <span class="post-nav-label">下一篇 →</span>
+              <span class="post-nav-title">ARTEX：一个 AI 自主渗透测试系统的工程拆解</span>
+            </a>
+          </nav>
+          <a class="article-back" href="../articles.html">← 返回全部文章</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="seal" aria-hidden="true">约</span> 30岁之约</div>
+          <p class="footer-tagline">写给自己，也写给时间。<br>一片丹心 · 曾用名：奋进的小杨</p>
+        </div>
+        <div class="footer-col">
+          <h4>页面</h4>
+          <a href="../index.html">首页</a>
+          <a href="../articles.html">文章</a>
+          <a href="../stack.html">技术栈</a>
+          <a href="../work.html">成果</a>
+          <a href="../about.html">关于</a>
+        </div>
+        <div class="footer-col">
+          <h4>专栏</h4>
+          <a href="../articles.html?cat=pact">30岁之约</a>
+          <a href="../articles.html?cat=vuln">漏洞研究</a>
+          <a href="../articles.html?cat=agent">Agent 安全</a>
+          <a href="../articles.html?cat=harness">Agent Harness</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub @honysyang</a>
+          <button class="link-btn" type="button" data-copy="honysyang">复制 GitHub ID</button>
+          <a href="../styleguide.html">设计规范</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 一片丹心 · 30岁之约</span>
+        <span>写给自己，也写给时间 · Built with GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/main.js" defer></script>
+</body>
+</html>

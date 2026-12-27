@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <!--
-  首页 · 概览门户
-  一片丹心（曾用名：奋进的小杨）· AI Agent 安全研究员
-  子页面：stack.html（技术栈）/ work.html（成果）/ notes.html（笔记）/ about.html（关于）
+  30岁之约 · 首页（博客）
+  一片丹心（曾用名：奋进的小杨）
 -->
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一片丹心 · AI Agent 安全研究员</title>
-  <meta name="description" content="一片丹心（曾用名：奋进的小杨，GitHub @honysyang）的个人主页：专注 AI Agent 安全，研究 Prompt Injection、Skill 供应链与 Agent harness 攻防。">
+  <title>30岁之约 · 一片丹心的博客</title>
+  <meta name="description" content="30岁之约 —— 一片丹心（曾用名：奋进的小杨）的个人博客。记录 AI Agent 安全研究、漏洞复现与工程实践，也写给自己与时间。">
   <meta name="author" content="一片丹心">
-  <meta name="theme-color" content="#070b0f">
+  <meta name="theme-color" content="#f4efe4">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="一片丹心 · AI Agent 安全研究员">
-  <meta property="og:description" content="专注 AI Agent 安全：Prompt Injection、工具调用与权限边界、Skill 供应链与 Agent harness 攻防。">
+  <meta property="og:title" content="30岁之约 · 一片丹心的博客">
+  <meta property="og:description" content="在三十岁到来之前，把研究、思考与生活写成可以回看的文字。">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/50589043?v=4">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -22,10 +21,7 @@
     (function () {
       try {
         var saved = localStorage.getItem('theme');
-        var theme = saved === 'light' || saved === 'dark'
-          ? saved
-          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
       } catch (e) {}
     })();
   </script>
@@ -34,23 +30,21 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
 
   <!-- ==================== 顶栏 ==================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="一片丹心 · 首页">
-        <span class="brand-mark" aria-hidden="true">&gt;_</span>
-        <span class="brand-text">一片丹心</span>
+      <a class="brand" href="index.html" aria-label="30岁之约 · 首页">
+        <span class="brand-seal" aria-hidden="true">约</span>
+        <span class="brand-title">30岁之约</span>
+        <span class="brand-sub">一片丹心的博客</span>
       </a>
 
       <nav class="nav" aria-label="主导航">
         <a href="index.html" class="is-active" aria-current="page">首页</a>
+        <a href="articles.html">文章</a>
         <a href="stack.html">技术栈</a>
         <a href="work.html">成果</a>
-        <a href="notes.html">笔记</a>
         <a href="about.html">关于</a>
       </nav>
 
@@ -58,7 +52,7 @@
         <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
         </a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到浅色主题">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到夜读模式">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
@@ -70,247 +64,239 @@
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
       <a href="index.html" class="is-active" aria-current="page">首页</a>
+      <a href="articles.html">文章</a>
       <a href="stack.html">技术栈</a>
       <a href="work.html">成果</a>
-      <a href="notes.html">笔记</a>
       <a href="about.html">关于</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ==================== Hero ==================== -->
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="kicker"><span class="pulse" aria-hidden="true"></span> AI Agent Security <span class="kicker-sep">/</span> @honysyang</p>
-        <h1 id="hero-title">一片<span class="grad">丹心</span><span class="dot">.</span></h1>
-        <p class="hero-lead">我是<strong>一片丹心</strong>，曾用名<strong>奋进的小杨</strong>。专注 <strong>AI Agent 安全</strong> —— 研究 <strong>Prompt Injection</strong>、<strong>工具调用与权限边界</strong>、<strong>Skill 供应链</strong>与 <strong>Agent harness 攻防</strong>。</p>
-        <div class="hero-cta">
-          <a class="btn btn--primary" href="stack.html">查看技术栈
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            GitHub
-          </a>
-        </div>
-        <dl class="hero-stats">
-          <div><dt>公开仓库</dt><dd>70<span>+</span></dd></div>
-          <div><dt>自研项目</dt><dd>20<span>+</span></dd></div>
-          <div><dt>技术方向</dt><dd>4</dd></div>
-        </dl>
+    <!-- ==================== 刊头 ==================== -->
+    <section class="masthead container" aria-labelledby="site-title">
+      <div class="masthead-meta">
+        <span>VOL. 01 · 2026</span>
+        <span>写给自己，也写给时间</span>
       </div>
-
-      <div class="hero-visual">
-        <div class="terminal" aria-label="个人简介终端">
-          <div class="terminal-bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="terminal-title">zsh — honysyang@sec</span>
-            <span class="terminal-badge">online</span>
-          </div>
-          <div class="terminal-body">
-            <div class="term-line"><span class="prompt">$</span> <span class="cmd">whoami --json</span></div>
-            <pre class="term-json">{
-  <span class="k">"name"</span>: <span class="s">"一片丹心"</span>,
-  <span class="k">"alias"</span>: <span class="s">"奋进的小杨"</span>,
-  <span class="k">"role"</span>: <span class="s">"AI Agent Security Researcher"</span>,
-  <span class="k">"focus"</span>: [
-    <span class="s">"prompt-injection"</span>,
-    <span class="s">"skill-supply-chain"</span>,
-    <span class="s">"agent-harness"</span>
-  ],
-  <span class="k">"motto"</span>: <span class="s">"break it to fix it"</span>,
-  <span class="k">"status"</span>: <span class="s">"building &amp; breaking"</span>
-}</pre>
-            <div class="term-line"><span class="prompt">$</span> <span class="cmd">echo "let's make AI safer."</span><span class="caret" aria-hidden="true"></span></div>
-          </div>
+      <div class="masthead-grid">
+        <div>
+          <p class="masthead-eyebrow">一片丹心的个人博客 · @honysyang</p>
+          <h1 class="masthead-title" id="site-title">30岁之约</h1>
+          <p class="masthead-sub">在三十岁到来之前，把研究、思考与生活写成可以回看的文字。关于 AI Agent 安全，也关于一个正在靠近三十岁的人。</p>
         </div>
-        <div class="float-chip float-chip--1" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.4 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          agent-security
-        </div>
-        <div class="float-chip float-chip--2" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2"/></svg>
-          RCE research
+        <div class="masthead-aside">
+          <div class="masthead-seal">
+            <span class="seal seal--lg" aria-hidden="true">丹心</span>
+            <span class="masthead-caption">写给自己，也写给时间</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 关键词滚动条 ==================== -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span>AI AGENT SECURITY</span><i>✦</i>
-          <span>PROMPT INJECTION</span><i>✦</i>
-          <span>SKILL SUPPLY CHAIN</span><i>✦</i>
-          <span>AGENT HARNESS</span><i>✦</i>
-          <span>ZERO-CLICK RCE</span><i>✦</i>
-          <span>OPEN SOURCE</span><i>✦</i>
+    <!-- ==================== 首页主体 ==================== -->
+    <div class="container home-layout">
+      <div class="home-main">
+        <!-- 头条 / 卷首语 -->
+        <article class="featured" data-reveal>
+          <div class="featured-meta">
+            <span class="tag tag--accent">卷首语</span>
+            <span>30岁之约</span>
+            <time datetime="2026-12-27">2026.12.27</time>
+            <span>阅读 4 分钟</span>
+          </div>
+          <h2 class="featured-title"><a href="posts/30s-pact.html">三十岁之前，先和自己定一个约</a></h2>
+          <p class="featured-dek">这不是一篇技术文章，而是这个博客的第一行字。三十岁像一个约定俗成的坐标 —— 在它到来之前，我想把正在做的事说清楚，把正在走的路写下来。</p>
+          <div class="featured-foot">
+            <span>一片丹心</span>
+            <a class="read-link" href="posts/30s-pact.html">阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <div class="section-head">
+          <h2 class="section-title">最新文章</h2>
+          <a class="section-link" href="articles.html">全部文章 →</a>
         </div>
-        <div class="ticker-group">
-          <span>AI AGENT SECURITY</span><i>✦</i>
-          <span>PROMPT INJECTION</span><i>✦</i>
-          <span>SKILL SUPPLY CHAIN</span><i>✦</i>
-          <span>AGENT HARNESS</span><i>✦</i>
-          <span>ZERO-CLICK RCE</span><i>✦</i>
-          <span>OPEN SOURCE</span><i>✦</i>
+
+        <div class="post-list">
+          <article class="post-row" data-reveal>
+            <span class="post-index">01</span>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="tag">漏洞研究</span>
+                <time datetime="2026-12-20">2026.12.20</time>
+              </div>
+              <h3 class="post-title"><a href="posts/openclaw-zero-click.html">OpenClaw 零点击漏洞：当间接提示注入变成命令执行</a></h3>
+              <p class="post-excerpt">攻击者只需构造一个恶意链接，诱导 OpenClaw 访问，无需点击与确认，就能触发远程代码执行 —— 根源是未被校验的外部输入被当成了指令。</p>
+            </div>
+            <div class="post-side">
+              <span>6 分钟</span>
+              <a class="read-link" href="posts/openclaw-zero-click.html">阅读 →</a>
+            </div>
+          </article>
+
+          <article class="post-row" data-reveal>
+            <span class="post-index">02</span>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="tag">Agent 安全</span>
+                <time datetime="2026-12-12">2026.12.12</time>
+              </div>
+              <h3 class="post-title"><a href="posts/skill-security-scanner.html">AI Agent Skill 安全扫描：18 种风险如何被检测</a></h3>
+              <p class="post-excerpt">当 Skill 成为 Agent 的能力单元，供应链风险也随之而来。静态规则、LLM 语义分析与 CVSS 3.1 评分，如何组合成一套可离线部署的扫描方案。</p>
+            </div>
+            <div class="post-side">
+              <span>8 分钟</span>
+              <a class="read-link" href="posts/skill-security-scanner.html">阅读 →</a>
+            </div>
+          </article>
+
+          <article class="post-row" data-reveal>
+            <span class="post-index">03</span>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="tag">漏洞研究</span>
+                <time datetime="2026-12-05">2026.12.05</time>
+              </div>
+              <h3 class="post-title"><a href="posts/dsh2shell.html">dsh2shell：伪造 Host 头如何拿下 DeepSeek Harness</a></h3>
+              <p class="post-excerpt">一个 Host 头的信任边界问题，如何解锁特权 RPC，并让 Agent 的 bash 工具变成执行入口。记录 dsh2shell 的原理与复现思路。</p>
+            </div>
+            <div class="post-side">
+              <span>6 分钟</span>
+              <a class="read-link" href="posts/dsh2shell.html">阅读 →</a>
+            </div>
+          </article>
+
+          <article class="post-row" data-reveal>
+            <span class="post-index">04</span>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="tag">Agent Harness</span>
+                <time datetime="2026-11-28">2026.11.28</time>
+              </div>
+              <h3 class="post-title"><a href="posts/secpt-harness.html">渗透测试智能体 harness 设计：让骨架管住 LLM</a></h3>
+              <p class="post-excerpt">LLM 负责聪明，骨架负责不犯低级错误：状态机管流程、黑板管证据、裁判管真伪、Guard 管动作。一套渗透测试智能体的工程约束。</p>
+            </div>
+            <div class="post-side">
+              <span>7 分钟</span>
+              <a class="read-link" href="posts/secpt-harness.html">阅读 →</a>
+            </div>
+          </article>
+
+          <article class="post-row" data-reveal>
+            <span class="post-index">05</span>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="tag">工程实践</span>
+                <time datetime="2026-11-20">2026.11.20</time>
+              </div>
+              <h3 class="post-title"><a href="posts/artex.html">ARTEX：一个 AI 自主渗透测试系统的工程拆解</a></h3>
+              <p class="post-excerpt">从仪表盘、资产覆盖图到人在环路审批：ARTEX 如何把多智能体的侦察、验证与报告，组织成一套可用的系统。</p>
+            </div>
+            <div class="post-side">
+              <span>6 分钟</span>
+              <a class="read-link" href="posts/artex.html">阅读 →</a>
+            </div>
+          </article>
         </div>
       </div>
+
+      <!-- 侧栏 -->
+      <aside class="sidebar" aria-label="侧栏">
+        <div class="author-card">
+          <div class="author-top">
+            <span class="seal seal--sm" aria-hidden="true">丹心</span>
+            <div>
+              <p class="author-name">一片丹心</p>
+              <p class="author-role">AI Agent 安全研究员</p>
+            </div>
+          </div>
+          <p class="author-bio">曾用名：奋进的小杨。研究 Prompt Injection、Skill 供应链与 Agent harness 攻防，也把过程写在这里。</p>
+          <a class="read-link" href="about.html">关于我
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="side-block">
+          <h2 class="side-title">专栏</h2>
+          <ul class="cat-list">
+            <li><a href="articles.html?cat=pact"><span>30岁之约</span><span class="count">01</span></a></li>
+            <li><a href="articles.html?cat=vuln"><span>漏洞研究</span><span class="count">02</span></a></li>
+            <li><a href="articles.html?cat=agent"><span>Agent 安全</span><span class="count">01</span></a></li>
+            <li><a href="articles.html?cat=harness"><span>Agent Harness</span><span class="count">01</span></a></li>
+            <li><a href="articles.html?cat=eng"><span>工程实践</span><span class="count">01</span></a></li>
+          </ul>
+        </div>
+
+        <div class="side-block">
+          <h2 class="side-title">标签</h2>
+          <div class="tag-cloud">
+            <a href="articles.html">AI Agent 安全</a>
+            <a href="articles.html">Prompt Injection</a>
+            <a href="articles.html">Skill 供应链</a>
+            <a href="articles.html">Agent Harness</a>
+            <a href="articles.html">RCE</a>
+            <a href="articles.html">CVSS</a>
+            <a href="articles.html">30岁之约</a>
+          </div>
+        </div>
+
+        <div class="side-block">
+          <h2 class="side-title">关于这个博客</h2>
+          <p class="side-note">「30岁之约」是写给自己的一份约定：持续记录，持续研究，持续靠近想成为的人。技术内容聚焦 AI Agent 安全，偶尔也写点别的。</p>
+        </div>
+      </aside>
     </div>
 
-    <!-- ==================== 站点导览（三线并重） ==================== -->
-    <section class="section container" id="explore" aria-labelledby="explore-title">
-      <header class="section-head" data-reveal>
-        <p class="section-label"><span class="section-index">01</span> EXPLORE</p>
-        <h2 id="explore-title">从这里开始</h2>
-      </header>
-
-      <div class="pillar-grid">
-        <a class="pillar-card" data-reveal href="stack.html">
-          <div class="pillar-top">
-            <span class="pillar-num">STACK</span>
-            <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
-            </span>
-          </div>
-          <h3>技术栈</h3>
-          <p>4 大方向，围绕 AI Agent 安全：攻击面、检测评估、安全架构与工程实现。</p>
-          <ul class="pillar-list">
-            <li>Agent 攻击面研究</li>
-            <li>安全检测与评估</li>
-            <li>安全架构与护栏</li>
-            <li>语言与工程实现</li>
-          </ul>
-          <span class="text-link">查看技术栈
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </span>
+    <!-- ==================== 30岁之约 横幅 ==================== -->
+    <section class="pact-band" aria-label="30岁之约">
+      <div class="container pact-inner">
+        <span class="seal" aria-hidden="true">丹心</span>
+        <blockquote class="pact-quote">
+          三十岁之前，先和自己定一个约：持续记录，持续研究，持续靠近想成为的人。
+          <cite class="pact-cite">—— 30岁之约 · 卷首语</cite>
+        </blockquote>
+        <a class="btn btn--ghost" href="posts/30s-pact.html">读卷首语
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
-
-        <a class="pillar-card" data-reveal href="work.html">
-          <div class="pillar-top">
-            <span class="pillar-num">WORK</span>
-            <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
-            </span>
-          </div>
-          <h3>代表成果</h3>
-          <p>5 个核心项目：Agent Skill 扫描器、零点击 RCE、harness 漏洞与自主安全 Agent。</p>
-          <ul class="pillar-list">
-            <li>ARTEX · 百度「agent+」冠军项目</li>
-            <li>skill-security-scanner · 23★</li>
-            <li>0click · OpenClaw 零点击 RCE</li>
-            <li>dsh2shell · DeepSeek Harness RCE PoC</li>
-          </ul>
-          <span class="text-link">查看代表成果
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </span>
-        </a>
-
-        <a class="pillar-card" data-reveal href="notes.html">
-          <div class="pillar-top">
-            <span class="pillar-num">NOTES</span>
-            <span class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
-            </span>
-          </div>
-          <h3>研究笔记</h3>
-          <p>Agent 安全专题文档与 secnote 索引，记录 Prompt Injection、Skill 供应链与 harness 设计。</p>
-          <ul class="pillar-list">
-            <li>secnote · AI 安全笔记</li>
-            <li>AI Agent Skill 安全扫描</li>
-            <li>OpenClaw 零点击漏洞</li>
-            <li>渗透测试智能体 harness 设计</li>
-          </ul>
-          <span class="text-link">阅读笔记
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ==================== 关于摘要 ==================== -->
-    <section class="section container" id="about" aria-labelledby="about-title">
-      <header class="section-head" data-reveal>
-        <p class="section-label"><span class="section-index">02</span> ABOUT</p>
-        <h2 id="about-title">关于我</h2>
-      </header>
-
-      <div class="about-grid">
-        <div class="about-copy" data-reveal>
-          <p class="about-lead">你好，我是<mark>一片丹心</mark>（曾用名：奋进的小杨），一名专注 AI Agent 安全的研究员。</p>
-          <p>我关心当大模型与 Agent 真正接入工具、文件系统和网络之后，会暴露出哪些新的攻击面：Prompt Injection 如何变成真实命令执行，工具调用与权限边界如何被绕过，Skill 供应链又该如何守住。</p>
-          <p>我喜欢把研究落到能用的工具上 —— skill-security-scanner、0click、dsh2shell、ARTEX、secpt 等 20 多个自研项目都已开源。</p>
-          <ul class="about-points">
-            <li>从攻击者视角理解 AI 系统的真实风险</li>
-            <li>把研究沉淀为开源工具、PoC 与可复现的方法</li>
-            <li>相信好的防御来自对攻击面的清醒认识</li>
-          </ul>
-          <p class="about-more"><a class="text-link" href="about.html">了解更多
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a></p>
-        </div>
-
-        <div class="focus-grid">
-          <article class="focus-card" data-reveal>
-            <span class="focus-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.4 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.4 7.5-9.8V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <h3>Agent 攻击面研究</h3>
-            <p>Prompt Injection、间接注入、工具调用滥用与零点击 RCE。</p>
-          </article>
-          <article class="focus-card" data-reveal>
-            <span class="focus-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-            </span>
-            <h3>Skill / MCP 供应链安全</h3>
-            <p>恶意 Skill、MCP 通道与工具生态中的供应链风险。</p>
-          </article>
-          <article class="focus-card" data-reveal>
-            <span class="focus-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
-            </span>
-            <h3>Agent Harness 与护栏</h3>
-            <p>状态机、裁判、Guard、审批与证据账本，让 Agent 在约束内行动。</p>
-          </article>
-          <article class="focus-card" data-reveal>
-            <span class="focus-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg>
-            </span>
-            <h3>自主安全 Agent</h3>
-            <p>多智能体协同的自主渗透测试与安全任务编排。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 联系 ==================== -->
-    <section class="section container" id="contact" aria-labelledby="contact-title">
-      <div class="contact-card" data-reveal>
-        <p class="section-label"><span class="section-index">03</span> CONTACT</p>
-        <h2 id="contact-title">有想法？<br><span class="grad">一起聊聊。</span></h2>
-        <p class="contact-lead">无论是 AI Agent 安全研究、漏洞报告，还是开源协作，都欢迎来 GitHub 找我。</p>
-        <div class="contact-actions">
-          <a class="btn btn--primary" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            @honysyang
-          </a>
-          <button class="btn btn--ghost" type="button" data-copy="honysyang">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-            复制 GitHub ID
-          </button>
-        </div>
       </div>
     </section>
   </main>
 
   <!-- ==================== 页脚 ==================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> 一片丹心 · 曾用名：奋进的小杨 · 基于 GitHub Pages 构建</p>
-      <div class="footer-meta">
-        <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="styleguide.html">设计规范</a>
-        <a href="https://github.com/honysyang/yzj-github.github.io" target="_blank" rel="noopener noreferrer">查看源码</a>
-        <a href="#top">回到顶部 ↑</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="seal" aria-hidden="true">约</span> 30岁之约</div>
+          <p class="footer-tagline">写给自己，也写给时间。<br>一片丹心 · 曾用名：奋进的小杨</p>
+        </div>
+        <div class="footer-col">
+          <h4>页面</h4>
+          <a href="index.html">首页</a>
+          <a href="articles.html">文章</a>
+          <a href="stack.html">技术栈</a>
+          <a href="work.html">成果</a>
+          <a href="about.html">关于</a>
+        </div>
+        <div class="footer-col">
+          <h4>专栏</h4>
+          <a href="articles.html?cat=pact">30岁之约</a>
+          <a href="articles.html?cat=vuln">漏洞研究</a>
+          <a href="articles.html?cat=agent">Agent 安全</a>
+          <a href="articles.html?cat=harness">Agent Harness</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub @honysyang</a>
+          <button class="link-btn" type="button" data-copy="honysyang">复制 GitHub ID</button>
+          <a href="styleguide.html">设计规范</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 一片丹心 · 30岁之约</span>
+        <span>写给自己，也写给时间 · Built with GitHub Pages</span>
       </div>
     </div>
   </footer>

@@ -1,21 +1,29 @@
 # yzj-github.github.io
 
-一片丹心（曾用名：奋进的小杨）的个人站 —— **AI Agent 安全技术名片**：技术栈、代表成果、研究笔记三线并重。纯静态，无外部依赖。
+「30岁之约」—— 一片丹心（曾用名：奋进的小杨）的个人博客。写给自己，也写给时间。
 
 ## 页面结构
 
 ```
 .
-├── index.html          # 首页：Hero 名片 + 技术栈 / 成果 / 笔记 三线预览 + 关于摘要 + 联系
-├── stack.html          # 技术栈：AI Agent 安全 4 大方向，分类 + 项目佐证
-├── work.html           # 代表成果：精选 5 个 AI Agent 安全项目
-├── notes.html          # 研究笔记：Agent 安全专题文档 + secnote 项目索引
-├── about.html          # 关于我
-├── styleguide.html     # 设计规范：配色 / 字体 / 组件 / 原则
+├── index.html              # 博客首页：刊头 + 卷首语头条 + 最新文章 + 侧栏 + 30岁之约横幅
+├── articles.html           # 全部文章（支持 ?cat=pact|vuln|agent|harness|eng 筛选）
+├── posts/                  # 文章详情页
+│   ├── 30s-pact.html       # 卷首语 · 三十岁之前，先和自己定一个约
+│   ├── openclaw-zero-click.html
+│   ├── skill-security-scanner.html
+│   ├── dsh2shell.html
+│   ├── secpt-harness.html
+│   └── artex.html
+├── stack.html              # 技术栈：AI Agent 安全 4 大方向 + 项目佐证
+├── work.html               # 代表成果：精选 5 个核心项目
+├── about.html              # 关于我
+├── styleguide.html         # 设计规范（纸刊设计系统）
+├── notes.html              # 旧笔记页，自动跳转到 articles.html
 ├── assets/
-│   ├── style.css       # 设计系统 + 全站样式
-│   ├── main.js         # 主题切换、滚动显现、移动端菜单、复制等交互
-│   └── favicon.svg     # 站点图标
+│   ├── style.css           # 设计系统 + 全站样式
+│   ├── main.js             # 主题切换、菜单、文章筛选、阅读进度、目录高亮、复制
+│   └── favicon.svg         # 朱砂印章图标
 └── README.md
 ```
 
@@ -27,22 +35,19 @@ python3 -m http.server 8000
 # 设计规范：http://localhost:8000/styleguide.html
 ```
 
-## 站点定位
+## 设计方向
 
-- **定位**：AI Agent 安全研究员的「技术名片 + 成果索引」，面向同行、合作方与招聘方
-- **主题**：聚焦 AI Agent 安全 —— Prompt Injection、工具调用与权限边界、Skill 供应链、Agent harness 攻防
-- **页面结构**：多页面（首页 / 技术栈 / 成果 / 笔记 / 关于）
-- **内容重心**：技术栈、代表成果、研究笔记三线均衡
-- **技术栈呈现**：4 大方向（攻击面研究 / 检测与评估 / 安全架构与护栏 / 语言与工程实现），每项带项目佐证
-- **视觉**：深墨底色 + 细网格 + 薄荷绿 / 天蓝信号色，等宽字体标签，支持深浅主题与减弱动效
+- **纸刊博客风**：暖纸底色 `#f4efe4`、墨色文字 `#1c1a16`、朱砂红 `#b23a2b`、宋体标题与正文、等宽标签
+- **首页**：刊头「30岁之约」+ 卷首语头条 + 最新文章列表 + 作者/专栏/标签侧栏 + 横幅
+- **文章页**：居中宋体阅读版式、左侧目录、顶部阅读进度条、标签与上下篇导航
+- **主题**：默认纸色（light），右上角可切换夜读（dark），偏好存 localStorage
+- **零外部依赖**：系统字体、内联 SVG，GitHub Pages 直接部署
 
-## 内容维护
+## 新增文章
 
-- 名称：一片丹心（曾用名：奋进的小杨），GitHub `@honysyang`
-- 技术栈条目：`stack.html` 中 `.stack-item`，佐证链接可指向 `work.html#artex` 等锚点或 GitHub
-- 项目卡片：`work.html` 中 `<a class="project-card">`，`project-card--featured` 占两列，锚点 `id` 供技术栈页引用
-- 笔记：`notes.html` 中专题文档卡片；后续站内长文可新建 `notes/` 目录
-- 设计变量：`assets/style.css` 顶部的 `:root` 与 `[data-theme="light"]`
+1. 复制 `posts/` 下任一文章页，修改标题、正文（`.prose`）与目录（`.toc` 对应 `h2[id]`）
+2. 在 `index.html`「最新文章」与 `articles.html` 列表中加入条目；`data-cat` 对应筛选值：`pact` / `vuln` / `agent` / `harness` / `eng`
+3. 更新侧栏与页脚的专栏计数
 
 ## 部署
 

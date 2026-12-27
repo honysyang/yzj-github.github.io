@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+  全部文章 · 归档页（支持 ?cat= 筛选）
+-->
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部文章 · 30岁之约</title>
+  <meta name="description" content="30岁之约的全部文章：AI Agent 安全、漏洞研究、Agent Harness、工程实践与「30岁之约」系列。">
+  <meta name="author" content="一片丹心">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="全部文章 · 30岁之约">
+  <meta property="og:description" content="AI Agent 安全、漏洞研究、Agent Harness、工程实践与「30岁之约」。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ==================== 顶栏 ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="30岁之约 · 首页">
+        <span class="brand-seal" aria-hidden="true">约</span>
+        <span class="brand-title">30岁之约</span>
+        <span class="brand-sub">一片丹心的博客</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="articles.html" class="is-active" aria-current="page">文章</a>
+        <a href="stack.html">技术栈</a>
+        <a href="work.html">成果</a>
+        <a href="about.html">关于</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到夜读模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="index.html">首页</a>
+      <a href="articles.html" class="is-active" aria-current="page">文章</a>
+      <a href="stack.html">技术栈</a>
+      <a href="work.html">成果</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head container" aria-labelledby="archive-title">
+      <p class="eyebrow">ARCHIVE / 文章</p>
+      <h1 class="page-title" id="archive-title">全部<span class="accent">文章</span>.</h1>
+      <p class="page-lead">关于 AI Agent 安全、漏洞研究与工程实践，也关于「30岁之约」。按专栏筛选，或者从最新的一篇开始读。</p>
+    </section>
+
+    <section class="container archive-wrap" aria-label="文章列表">
+      <div class="filter-bar" role="group" aria-label="按专栏筛选">
+        <button class="filter-btn is-active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="pact">30岁之约</button>
+        <button class="filter-btn" type="button" data-filter="vuln">漏洞研究</button>
+        <button class="filter-btn" type="button" data-filter="agent">Agent 安全</button>
+        <button class="filter-btn" type="button" data-filter="harness">Agent Harness</button>
+        <button class="filter-btn" type="button" data-filter="eng">工程实践</button>
+      </div>
+      <p class="archive-count">共 6 篇文章</p>
+
+      <div class="post-list archive-list">
+        <article class="post-row" data-cat="pact">
+          <span class="post-index">01</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="tag">30岁之约</span>
+              <time datetime="2026-12-27">2026.12.27</time>
+            </div>
+            <h3 class="post-title"><a href="posts/30s-pact.html">三十岁之前，先和自己定一个约</a></h3>
+            <p class="post-excerpt">这不是一篇技术文章，而是这个博客的第一行字。三十岁像一个约定俗成的坐标 —— 在它到来之前，我想把正在做的事说清楚，把正在走的路写下来。</p>
+          </div>
+          <div class="post-side">
+            <span>4 分钟</span>
+            <a class="read-link" href="posts/30s-pact.html">阅读 →</a>
+          </div>
+        </article>
+
+        <article class="post-row" data-cat="vuln">
+          <span class="post-index">02</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="tag">漏洞研究</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3 class="post-title"><a href="posts/openclaw-zero-click.html">OpenClaw 零点击漏洞：当间接提示注入变成命令执行</a></h3>
+            <p class="post-excerpt">攻击者只需构造一个恶意链接，诱导 OpenClaw 访问，无需点击与确认，就能触发远程代码执行 —— 根源是未被校验的外部输入被当成了指令。</p>
+          </div>
+          <div class="post-side">
+            <span>6 分钟</span>
+            <a class="read-link" href="posts/openclaw-zero-click.html">阅读 →</a>
+          </div>
+        </article>
+
+        <article class="post-row" data-cat="agent">
+          <span class="post-index">03</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="tag">Agent 安全</span>
+              <time datetime="2026-12-12">2026.12.12</time>
+            </div>
+            <h3 class="post-title"><a href="posts/skill-security-scanner.html">AI Agent Skill 安全扫描：18 种风险如何被检测</a></h3>
+            <p class="post-excerpt">当 Skill 成为 Agent 的能力单元，供应链风险也随之而来。静态规则、LLM 语义分析与 CVSS 3.1 评分，如何组合成一套可离线部署的扫描方案。</p>
+          </div>
+          <div class="post-side">
+            <span>8 分钟</span>
+            <a class="read-link" href="posts/skill-security-scanner.html">阅读 →</a>
+          </div>
+        </article>
+
+        <article class="post-row" data-cat="vuln">
+          <span class="post-index">04</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="tag">漏洞研究</span>
+              <time datetime="2026-12-05">2026.12.05</time>
+            </div>
+            <h3 class="post-title"><a href="posts/dsh2shell.html">dsh2shell：伪造 Host 头如何拿下 DeepSeek Harness</a></h3>
+            <p class="post-excerpt">一个 Host 头的信任边界问题，如何解锁特权 RPC，并让 Agent 的 bash 工具变成执行入口。记录 dsh2shell 的原理与复现思路。</p>
+          </div>
+          <div class="post-side">
+            <span>6 分钟</span>
+            <a class="read-link" href="posts/dsh2shell.html">阅读 →</a>
+          </div>
+        </article>
+
+        <article class="post-row" data-cat="harness">
+          <span class="post-index">05</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="tag">Agent Harness</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3 class="post-title"><a href="posts/secpt-harness.html">渗透测试智能体 harness 设计：让骨架管住 LLM</a></h3>
+            <p class="post-excerpt">LLM 负责聪明，骨架负责不犯低级错误：状态机管流程、黑板管证据、裁判管真伪、Guard 管动作。一套渗透测试智能体的工程约束。</p>
+          </div>
+          <div class="post-side">
+            <span>7 分钟</span>
+            <a class="read-link" href="posts/secpt-harness.html">阅读 →</a>
+          </div>
+        </article>
+
+        <article class="post-row" data-cat="eng">
+          <span class="post-index">06</span>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="tag">工程实践</span>
+              <time datetime="2026-11-20">2026.11.20</time>
+            </div>
+            <h3 class="post-title"><a href="posts/artex.html">ARTEX：一个 AI 自主渗透测试系统的工程拆解</a></h3>
+            <p class="post-excerpt">从仪表盘、资产覆盖图到人在环路审批：ARTEX 如何把多智能体的侦察、验证与报告，组织成一套可用的系统。</p>
+          </div>
+          <div class="post-side">
+            <span>6 分钟</span>
+            <a class="read-link" href="posts/artex.html">阅读 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="seal" aria-hidden="true">约</span> 30岁之约</div>
+          <p class="footer-tagline">写给自己，也写给时间。<br>一片丹心 · 曾用名：奋进的小杨</p>
+        </div>
+        <div class="footer-col">
+          <h4>页面</h4>
+          <a href="index.html">首页</a>
+          <a href="articles.html">文章</a>
+          <a href="stack.html">技术栈</a>
+          <a href="work.html">成果</a>
+          <a href="about.html">关于</a>
+        </div>
+        <div class="footer-col">
+          <h4>专栏</h4>
+          <a href="articles.html?cat=pact">30岁之约</a>
+          <a href="articles.html?cat=vuln">漏洞研究</a>
+          <a href="articles.html?cat=agent">Agent 安全</a>
+          <a href="articles.html?cat=harness">Agent Harness</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub @honysyang</a>
+          <button class="link-btn" type="button" data-copy="honysyang">复制 GitHub ID</button>
+          <a href="styleguide.html">设计规范</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 一片丹心 · 30岁之约</span>
+        <span>写给自己，也写给时间 · Built with GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
