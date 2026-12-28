@@ -141,6 +141,24 @@
   const progressBar = document.querySelector('.progress-bar');
   const tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
   const headings = Array.from(document.querySelectorAll('.prose h2[id], .prose h3[id]'));
+  let tocTicking = false;
+
+  function updateToc() {
+    if (!tocLinks.length || !headings.length) return;
+    const threshold = window.innerHeight * 0.28;
+    let activeId = '';
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top <= threshold) {
+        activeId = heading.id;
+      } else {
+        break;
+      }
+    }
+    if (!activeId) activeId = headings[0].id;
+    tocLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
+    });
+  }
 
   function updateProgress() {
     if (progressBar) {
@@ -150,23 +168,19 @@
       progressBar.style.width = `${ratio * 100}%`;
     }
     onHeaderScroll();
+    if (!tocTicking) {
+      tocTicking = true;
+      window.requestAnimationFrame(() => {
+        updateToc();
+        tocTicking = false;
+      });
+    }
   }
 
   if (progressBar || header) {
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress);
-  }
-
-  if ('IntersectionObserver' in window && tocLinks.length && headings.length) {
-    const tocObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const hash = `#${entry.target.id}`;
-        tocLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === hash));
-      });
-    }, { rootMargin: '-18% 0px -72% 0px', threshold: 0 });
-    headings.forEach((heading) => tocObserver.observe(heading));
   }
 
   /* ---------- 复制 ---------- */

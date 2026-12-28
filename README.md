@@ -10,6 +10,7 @@
 ├── articles.html           # 全部文章（支持 ?cat=pact|vuln|agent|harness|eng 筛选）
 ├── posts/                  # 文章详情页
 │   ├── 30s-pact.html       # 卷首语 · 三十岁之前，先和自己定一个约
+│   ├── dag-to-planner-worker.html  # 阅读笔记 · 从 DAG 到 Planner-Worker
 │   ├── openclaw-zero-click.html
 │   ├── skill-security-scanner.html
 │   ├── dsh2shell.html

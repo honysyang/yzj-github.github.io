@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!--
+  文章 · 从 DAG 到 Planner-Worker：AI 渗透 Agent 的三次架构重构（阅读笔记）
+  来源：先知社区 https://xz.aliyun.com/news/93724
+  转载：微信公众号「渗透安全HackTwo」https://mp.weixin.qq.com/s/vKbGqcaY9sORIvksC8ir7Q
+-->
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>从 DAG 到 Planner-Worker：AI 渗透 Agent 的三次架构重构 · 30岁之约</title>
+  <meta name="description" content="阅读笔记：一篇 AI 渗透产品三次架构重构的复盘 —— DAG 动态工作流、Harness 与 Multi-Agent、全局状态驱动的 Planner-Worker，以及上下文膨胀、决策内耗与四点体会。">
+  <meta name="author" content="一片丹心">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="从 DAG 到 Planner-Worker：AI 渗透 Agent 的三次架构重构 · 30岁之约">
+  <meta property="og:description" content="DAG、Harness + Multi-Agent、全局状态驱动：AI 渗透 Agent 的架构演进与苦涩教训。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="30岁之约 · 首页">
+        <span class="brand-seal" aria-hidden="true">约</span>
+        <span class="brand-title">30岁之约</span>
+        <span class="brand-sub">一片丹心的博客</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+        <a href="../stack.html">技术栈</a>
+        <a href="../work.html">成果</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到夜读模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="../index.html">首页</a>
+      <a href="../articles.html" class="is-active" aria-current="page">文章</a>
+      <a href="../stack.html">技术栈</a>
+      <a href="../work.html">成果</a>
+      <a href="../about.html">关于</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-hero container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="../index.html">首页</a><span>/</span><a href="../articles.html">文章</a><span>/</span><span>Agent Harness</span>
+          </nav>
+          <div class="article-meta">
+            <span class="tag tag--accent">Agent Harness</span>
+            <time datetime="2026-12-27">2026.12.27</time>
+            <span>阅读 9 分钟</span>
+            <span>阅读笔记</span>
+          </div>
+          <h1 class="article-title">从 DAG 到 Planner-Worker：AI 渗透 Agent 的三次架构重构</h1>
+          <p class="article-dek">读《这大半年做 AI 渗透的苦涩教训》—— 从 DAG 动态工作流、Harness 与 Multi-Agent，到全局状态驱动的 Planner–Worker：关于上下文膨胀、思考内耗与架构取舍的笔记。</p>
+          <div class="article-byline">
+            <span class="seal seal--sm" aria-hidden="true">丹心</span>
+            <strong>一片丹心</strong>
+            <span>AI Agent 安全研究员</span>
+            <span>·</span>
+            <span>2026.12.27</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container article-layout">
+        <aside class="toc" aria-label="目录">
+          <p class="toc-title">目录</p>
+          <nav>
+            <a href="#summary">一句话总结</a>
+            <a href="#v1">v1.0：DAG 动态工作流</a>
+            <a href="#v2">v2.0：Harness 与 Multi-Agent</a>
+            <a href="#v3">v3.0：全局状态 + Planner-Worker</a>
+            <a href="#lessons">四点体会</a>
+            <a href="#analysis">我的分析与启发</a>
+          </nav>
+        </aside>
+
+        <div class="article-content">
+          <div class="prose">
+            <p>最近读到一篇来自先知社区的复盘：作者用大半年时间做 AI 渗透测试产品，经历了三次架构推倒重来 —— 从 DAG 动态工作流、Harness 多 Agent，一路走到全局状态驱动的 Planner–Worker 架构。文章把每一代架构的收益、瓶颈和踩坑讲得很实在，我把它整理成笔记，并补充一些自己的理解。</p>
+            <blockquote>
+              <p>原文：<a href="https://xz.aliyun.com/news/93724" target="_blank" rel="noopener noreferrer">这大半年做 AI 渗透的苦涩教训：从 v1.0 到 v3.0 的三次 Agent 架构重构</a>（先知社区）<br>转载：<a href="https://mp.weixin.qq.com/s/vKbGqcaY9sORIvksC8ir7Q" target="_blank" rel="noopener noreferrer">从 DAG 到 Planner-Worker | AI 渗透 Agent、上下文爆炸、思考内耗、三次推倒重来的苦涩经验</a>（微信公众号「渗透安全HackTwo」）<br>本文为阅读笔记与个人分析，经历与观点归原作者所有。</p>
+            </blockquote>
+
+            <h2 id="summary">一句话总结</h2>
+            <p><strong>AI 渗透 Agent 的竞争力，不来自把流程编排得多精细，而来自：给模型足够的自主权，用代码守住确定性的边界，并把状态从对话里抽出来，交给 Planner–Worker 解耦调度。</strong></p>
+            <p>文章的主线可以用三句话概括：</p>
+            <ul>
+              <li><strong>v1.0（DAG）</strong>：用条件工作流给小模型搭脚手架，能跑通闭环，但装不下真实渗透的非线性探索。</li>
+              <li><strong>v2.0（Harness + Multi-Agent）</strong>：把 bash、文件系统、Skills、MCP 交给强模型，能力释放，却陷入上下文膨胀、过度思考和 Main Agent 单点过载。</li>
+              <li><strong>v3.0（全局状态 + Planner–Worker）</strong>：会话与状态剥离、认知与控制拆分、短寿命 Worker、Main Agent 回归交互入口，Token 与耗时大幅下降。</li>
+            </ul>
+
+            <h2 id="v1">v1.0：DAG 动态工作流</h2>
+            <p>第一代系统建立在<strong>条件工作流（DAG）</strong>之上：按阶段推进任务，根据中间结果动态走不同分支，把传统安全工具与常见业务场景串联起来，局部允许自主规划与纠偏。</p>
+            <p>为什么一开始不直接做更自由的自主 Agent？作者给了两个很现实的原因：</p>
+            <ul>
+              <li><strong>交付形态与合规约束：</strong> 客户要求数据不出网、本地离线部署，产品搭载 30B 量级本地模型。</li>
+              <li><strong>模型能力天花板：</strong> 30B 本地模型扛不住长时间自由探索，指令漂移、参数胡编、死循环、忘记上下文都会出现。</li>
+            </ul>
+            <p>于是 DAG 成为一种务实的妥协：用阶段门控、预设分支和层层兜底，把开放式渗透拆成粒度受控的局部任务。但它很快撞上三个靠修修补补解决不了的问题：</p>
+            <ol>
+              <li><strong>预设骨架装不下非线性探索。</strong> 真实渗透是高不确定性、强回溯的状态空间搜索 —— 后期一个报错里的硬编码密钥、一段前端 JS 里的隐藏接口，都可能瞬间推翻前面的假设。DAG 天生不擅长这种跨场景跳跃，只能不断手写新场景、新分支。</li>
+              <li><strong>上下文在节点边界被反复截断。</strong> 为了解耦、也为了防止小模型上下文一长就失控，节点交接时会把过程压成摘要甚至清空记忆；但冷门响应头、怪异 Cookie、原始报文片段这些「不起眼的细节」，恰恰可能是下游突破鉴权的关键。</li>
+              <li><strong>为小模型搭的脚手架锁死了系统上限。</strong> 就算后来换成更强模型，被流程与规则层层限制的 Agent 也吃不到模型进步的红利 —— 这就是《苦涩的教训》里说的：人工脚手架最终会变成枷锁。</li>
+            </ol>
+
+            <h2 id="v2">v2.0：Harness 与 Multi-Agent</h2>
+            <p>转折点是 <strong>Harness Engineering</strong> 的流行：<code>Agent = Model + Harness</code>。作者放弃 DAG，参考 Coding Agent 搭建第二代系统，并开始接入云端大模型：</p>
+            <ul>
+              <li>把 <code>bash</code>、<code>read</code>、<code>write</code> 等底层能力开放给 Agent；</li>
+              <li>挂载 rules、skills、playbook 与 MCP 工具；</li>
+              <li>采用 Multi-Agent：Main Agent 统筹，下面按传统渗透分工挂信息搜集、规划、验证、报告等子 Agent。</li>
+            </ul>
+            <p>这一代在实战中挖出过不少高危漏洞，但三个痛点把架构拖得越来越重：</p>
+            <h3>1. 上下文膨胀与退化</h3>
+            <p>即便开局只放 AGENTS.md 和核心 rules，其余文档按需懒加载，随着任务推进，Main Agent 在同一条执行链上不断读入规范、指南与 Skill —— 进度不到一半就累积到 <strong>50–60k</strong>，吃掉近三成窗口，还没算资产线索、HTTP 原始流量和工具返回结果。作者的说法很形象：v1 用代码搭了明面上的流程架子，v2 把代码拆了，却又用懒加载的手册暗地里攒出了一套隐性工作流。</p>
+            <h3>2. 过度思考与决策内耗</h3>
+            <p>7 月底切换到 DeepSeek-Flash（DeepSeek-V4-Flash-0731）后，模型的「谨慎劲儿」变强 —— 思维链拉长、反复自检。面对厚厚的规范、角色分工说明和 Skills / MCP 清单，大量推理算力耗在「先调哪个 Skill、比对哪条验收条款、该转给哪个子角色」上，部分任务耗时翻倍，Token 用量也随之上涨。</p>
+            <p>这揭示了一个容易被忽略的事实：<strong>新模型上线是把双刃剑</strong>。上一代跑得服服帖帖的工程体系，可能因为新版本行为偏好的一点偏移，原来的平衡就全部作废。</p>
+            <h3>3. 所有压力都堆在 Main Agent</h3>
+            <p>Main Agent 被塑造成「全能管家」：资产测绘 → 威胁建模 → 漏洞探测 → 报告输出全包，还要响应人工对话、消化子 Agent 回传、维护进度与覆盖率。复杂目标单次任务动辄 2–3 小时，手册片段与中间日志全塞在同一条会话里，成本上升、注意力涣散。</p>
+            <p>作者还反思了一个「拟人化陷阱」：<strong>按人类岗位强行切分 Agent 角色，并不会凭空增加智商</strong>，反而制造跨 Agent 对齐与信息损耗；真正有意义的不是角色种类，而是围绕上下文边界划分能力与职责。</p>
+
+            <h2 id="v3">v3.0：全局状态驱动 + Planner–Worker</h2>
+            <p>2026 年下半年，「意图驱动 + 状态驱动」成为主流范式。文章提到两条参考路线：</p>
+            <ul>
+              <li><strong>Cairn：</strong> 共享黑板 + Fact–Intent 状态图，在 TCH2 黑客松 610 支队伍中唯一全解 54 题，并在 TSecBench 领跑；</li>
+              <li><strong>ARTEX：</strong> Planner + 执行 Worker，全局共享资产图 + 任务隔离探索图的双图设计。</li>
+            </ul>
+            <p>第三代架构的核心，是把「状态」从对话里抽出来，放进一份外置的全局状态。围绕它做了四项解耦：</p>
+            <ol>
+              <li><strong>会话与状态剥离：</strong> 对话降级为一次性草稿；跨轮次留存的是独立于会话的全局状态。执行体销毁后，它发现的事实节点与线索仍然保存在全局状态里。</li>
+              <li><strong>认知层与控制层拆分：</strong> Planner 只盯全局状态做推理，吐出下一组意图（Intent）就收工；启动进程、轮询退出信号、状态变动后唤醒 Planner，都交给确定性代码 —— 编排与触发链路不烧 Token。</li>
+              <li><strong>短寿命 Worker：</strong> 每个 Worker 一次只认领一条意图，只装配完成这件事所需的最小上下文，结果写回全局状态后实例立刻销毁；不同意图可并行推进，天然回收。</li>
+              <li><strong>Main Agent 回归人机交互入口：</strong> 专注与用户沟通、展示态势、同步进展，按人工指令轻度调度 Planner 与 Worker，不再是被压垮的超级单点。</li>
+            </ol>
+            <p>效果很直接：<strong>Token 开销明显下降，过去 2–3 小时的全流程渗透任务，如今基本能在 1 小时内跑完。</strong></p>
+            <p>但作者也坦率指出代价：复杂性并没有消失，只是从冗长的 Prompt 转移到了调度控制层 —— 如何设计唤醒机制避免 Planner 空转、如何在庞杂目标上平滑收敛收尾，都是新问题；而且「在靶场抢 Flag」和「企业真实业务评估」不是一回事，后者还要面对攻击面覆盖率、严格的越权红线校验、压低误报与漏洞实证。</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>版本</th><th>核心架构</th><th>解决了什么</th><th>主要瓶颈</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>v1.0</td><td>DAG 动态工作流 + 30B 本地模型</td><td>小模型可控，跑通典型场景</td><td>非线性探索、上下文截断、上限锁死</td></tr>
+                  <tr><td>v2.0</td><td>Harness + Multi-Agent + 云端模型</td><td>释放探索能力，挖出高危漏洞</td><td>上下文膨胀、过度思考、Main Agent 过载</td></tr>
+                  <tr><td>v3.0</td><td>全局状态 + Planner–Worker</td><td>Token 下降，2–3 小时 → 1 小时内</td><td>调度复杂度、收敛与真实业务验证</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="lessons">四点体会</h2>
+            <p>作者把大半年踩过的坑，提炼成四条：</p>
+            <ol>
+              <li><strong>把自主权还给模型，把边界交给代码。</strong> 真正需要确定性代码牢牢把住的是：任务流转调度、越权红线拦截、状态持久化、结论复核验真。在清晰护栏内充分信任 AI 的探索能力。</li>
+              <li><strong>别迁就当下的短板，为三个月后的模型留余量。</strong> 动手堆补丁之前先问：等基座能力再跨一个台阶，这套设计会变得更有价值，还是立刻沦为包袱？答案偏后者，就写得越薄越好，留好热插拔的退路。</li>
+              <li><strong>管住手，少做直觉驱动的「加法」。</strong> 多加一份文档、一个 Skill、一座知识库，听起来稳妥，塞进上下文反而可能帮倒忙。一项改动是增益还是拖累，要拉到真实业务里做对照评测。</li>
+              <li><strong>迭代按旬计算的年代，敢于不断自我推翻。</strong> 没有能吃一辈子的通用架构；观察、验证、推翻自己昨天引以为傲的设计，会成为常态。</li>
+            </ol>
+
+            <h2 id="analysis">我的分析与启发</h2>
+            <p>读完之后，我把它和自己在做的几件事对照了一下：</p>
+            <ul>
+              <li><strong>和 secpt 的原则相互印证。</strong> secpt 的一句话是「LLM 负责聪明，骨架负责不犯低级错误」—— 和作者的「把自主权还给模型，把边界交给代码」几乎是同一件事。但 v3 更进一步：把<em>状态</em>从对话里抽出来，证据账本 / 黑板就是全局状态，流程由状态驱动，而不是靠模型自觉。</li>
+              <li><strong>多 Agent 的价值是上下文隔离与并行调度，而不是角色扮演。</strong> 按人类岗位切角色会制造对齐损耗；按上下文边界切职责，让每个 Worker 只吃最纯净的上下文，才真正提高吞吐与可靠性。</li>
+              <li><strong>上下文预算要当一等公民。</strong> 懒加载文档也会线性累积；规范、指南、Skills 要么按需检索、用完即弃，要么根本不进上下文。这正是「短寿命 Worker + 最小上下文」最有价值的地方。</li>
+              <li><strong>警惕「为当前模型打补丁」。</strong> 模型能力按月迭代，规则的寿命可能只有三个月。把编排写薄，把确定性留给代码，把探索留给模型。</li>
+              <li><strong>用指标说话。</strong> Token 成本、任务耗时、上下文占用、漏洞验证精度与经验沉淀（复利），应该像 secpt 的 metrics 一样成为常态化的验收杆。</li>
+            </ul>
+            <p>最后提醒自己：架构范式会继续变，这篇文章的 v3.0 也不会是终点 —— 但它给出的判断标准是耐用的：<strong>把自主权给模型，把边界交给代码，把状态从对话里拿出来，把每一条「增强」拿去实证。</strong></p>
+          </div>
+
+          <div class="article-foot">
+            <div class="article-tags">
+              <span class="tag">Agent Harness</span>
+              <span class="tag">Planner-Worker</span>
+              <span class="tag">上下文工程</span>
+              <span class="tag">阅读笔记</span>
+            </div>
+            <div class="article-actions">
+              <button class="icon-btn" type="button" data-copy="https://honysyang.github.io/yzj-github.github.io/posts/dag-to-planner-worker.html" aria-label="复制本文链接">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              </button>
+              <a class="icon-btn" href="https://xz.aliyun.com/news/93724" target="_blank" rel="noopener noreferrer" aria-label="查看原文（先知社区）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <nav class="post-nav" aria-label="上一篇与下一篇">
+            <a class="post-nav-item post-nav-item--next" href="30s-pact.html">
+              <span class="post-nav-label">下一篇 →</span>
+              <span class="post-nav-title">三十岁之前，先和自己定一个约</span>
+            </a>
+          </nav>
+          <a class="article-back" href="../articles.html">← 返回全部文章</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="seal" aria-hidden="true">约</span> 30岁之约</div>
+          <p class="footer-tagline">写给自己，也写给时间。<br>一片丹心 · 曾用名：奋进的小杨</p>
+        </div>
+        <div class="footer-col">
+          <h4>页面</h4>
+          <a href="../index.html">首页</a>
+          <a href="../articles.html">文章</a>
+          <a href="../stack.html">技术栈</a>
+          <a href="../work.html">成果</a>
+          <a href="../about.html">关于</a>
+        </div>
+        <div class="footer-col">
+          <h4>专栏</h4>
+          <a href="../articles.html?cat=pact">30岁之约</a>
+          <a href="../articles.html?cat=vuln">漏洞研究</a>
+          <a href="../articles.html?cat=agent">Agent 安全</a>
+          <a href="../articles.html?cat=harness">Agent Harness</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="https://github.com/honysyang" target="_blank" rel="noopener noreferrer">GitHub @honysyang</a>
+          <button class="link-btn" type="button" data-copy="honysyang">复制 GitHub ID</button>
+          <a href="../styleguide.html">设计规范</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 一片丹心 · 30岁之约</span>
+        <span>写给自己，也写给时间 · Built with GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/main.js" defer></script>
+</body>
+</html>
